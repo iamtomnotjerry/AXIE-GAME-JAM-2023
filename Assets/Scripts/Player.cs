@@ -3,16 +3,24 @@ using System.Collections.Generic;
 using Spine.Unity;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float Health = 100f;
+    [SerializeField] private float currentHealth = 0f;
+    [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float Attack = 10f;
     [SerializeField] private float Speed = 5f;
     [SerializeField] private float Defence = 10f;
     [SerializeField] private Rigidbody2D Rigidbody2D;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
+    [SerializeField] private Slider healthSlider;
     float current = -1;
+    private void Start()
+    {
+        currentHealth = maxHealth;
+        healthSlider.maxValue = maxHealth;
+    }
     private void Update()
     {
 
@@ -37,5 +45,31 @@ public class Player : MonoBehaviour
             transform.Rotate(new Vector3(0, 180, 0));
             current = horizontal;
         }
+        if (Input.GetKeyDown(KeyCode.Space)){
+            TakeDamage(20);
+        }
     }
+    public void UpdateHealth(float mod)
+    {
+        currentHealth += mod;
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+        else if (currentHealth <= 0)
+        {
+            currentHealth = 0f;
+            Debug.Log("player respawn");
+        }
+    }
+    private void OnGUI()
+    {
+        float t = Time.deltaTime / 1f;
+        healthSlider.value = Mathf.Lerp(healthSlider.value, currentHealth, t);
+    }
+    private void TakeDamage(int damage){
+        currentHealth -= damage;
+        Debug.Log(currentHealth);
+    }
+    
 }

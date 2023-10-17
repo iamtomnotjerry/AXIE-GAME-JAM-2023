@@ -136,12 +136,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 200
+  currentHealth: 0
+  maxHealth: 200
   Attack: 2.5
   Speed: 2.5
   Defence: 10
   Rigidbody2D: {fileID: 7643661924757503731}
   SkeletonAnimation: {fileID: 9190488628094189332}
+  healthSlider: {fileID: 0}
 --- !u!58 &9192986518361913073
 CircleCollider2D:
   m_ObjectHideFlags: 0
