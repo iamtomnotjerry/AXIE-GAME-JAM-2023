@@ -4,22 +4,21 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ClickButton : MonoBehaviour
+public class ClickButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     [SerializeField] private Image _img;
     [SerializeField] private Sprite _default, _pressed;
     [SerializeField] private AudioClip _uncompressClip;
     [SerializeField] private AudioSource _source;
-    private void Update()
+
+    public void OnPointerDown(PointerEventData eventData)
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            _img.sprite = _pressed;
-            _source.PlayOneShot(_uncompressClip);
-        }
-        if (Input.GetMouseButtonUp(0))
-        {
-            _img.sprite = _default;
-        }
+        _img.sprite = _pressed;
+        _source.PlayOneShot(_uncompressClip);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        _img.sprite = _default;
     }
 }
