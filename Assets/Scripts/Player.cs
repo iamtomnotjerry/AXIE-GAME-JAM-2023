@@ -71,4 +71,10 @@ public class Player : MonoBehaviour
         currentHealth -= damage;
         Debug.Log(currentHealth);
     }
+
+    private void OnCollisionEnter2D(Collision2D item) 
+    {
+        if (item.)
+        
+    }
 }

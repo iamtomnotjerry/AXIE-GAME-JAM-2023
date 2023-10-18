@@ -18,10 +18,10 @@ public class ScoreSystem : MonoBehaviour
      */
     private void Start()
     {
-        Enemy = GameObject.FindWithTag("Enemy");
-        Player = GameObject.FindWithTag("Player");
-        weaponPos = Enemy.Find
-        playerHitBox = Player.GetComponent<Collider2D>();
+        // Enemy = GameObject.FindWithTag("Enemy");
+        // Player = GameObject.FindWithTag("Player");
+        // weaponPos = Enemy.Find;
+        // playerHitBox = Player.GetComponent<Collider2D>();
     }
     //Score = -time + dps + dodged + reaction + potionsNotUsed + HP (lower is better)   
     void Update()
