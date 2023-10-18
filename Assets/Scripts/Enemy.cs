@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using Spine.Unity;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class Enemy : MonoBehaviour
@@ -11,18 +13,26 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attack = 2f;
     [SerializeField] private float speed = 2f;
     [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
+    [SerializeField] private string attack_1;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
+    [SerializeField] private Slider hpslide;
 
     //Hidden variables, not to show
     private bool isFlipped = false;
     private bool playerApproached;
+    private float cooldown;
     // Start is called before the first frame update
     private void Start()
     {
+        //set references
         player = GameObject.FindWithTag("Player");
+        //set variables
+        cooldown = attackRate;
+        SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
     }
 
     // Update is called once per frame
@@ -51,9 +61,17 @@ public class Enemy : MonoBehaviour
         }
     }
 
+
+
     private void Enemy_attack(){
-        if (playerApproached){
-            SkeletonAnimation.AnimationName = "attack/melee/goo-split";
+        if (cooldown > 0){
+            cooldown -= Time.deltaTime;
+        }
+
+        
+        if (playerApproached && cooldown <= 0){
+            SkeletonAnimation.AnimationName = attack_1;
+            cooldown = attackRate;
             //attack currently holding, update later;
         }
     }
@@ -65,7 +83,7 @@ public class Enemy : MonoBehaviour
         if (health <= 0f){
             return "dead";
         }
-        //Hold for more status later
+        //Hold for more status later 
         return "";
     }
 }
