@@ -10,7 +10,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float currentHealth = 0f;
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float Attack = 10f;
-    [SerializeField] private float Speed = 5f;
+    [SerializeField] private float Speed = 10f;
     [SerializeField] private float Defence = 10f;
     [SerializeField] private Rigidbody2D Rigidbody2D;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
@@ -71,5 +71,10 @@ public class Player : MonoBehaviour
         currentHealth -= damage;
         Debug.Log(currentHealth);
     }
-    
+
+    private void OnCollisionEnter2D(Collision2D item) 
+    {
+        if (item.)
+        
+    }
 }
