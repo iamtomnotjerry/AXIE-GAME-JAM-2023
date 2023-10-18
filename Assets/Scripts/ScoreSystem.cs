@@ -6,7 +6,6 @@ public class ScoreSystem : MonoBehaviour
 {
     public static GameObject Enemy;
     public static GameObject Player;
-    public Collider2D weaponPos; //position of the projectile
     public static Collider2D playerHitBox;
     public static float playerScore = 0;
     public static float playerTime = 0;
@@ -20,7 +19,7 @@ public class ScoreSystem : MonoBehaviour
     {
         Enemy = GameObject.FindWithTag("Enemy");
         Player = GameObject.FindWithTag("Player");
-        weaponPos = Enemy.Find
+        Vector3 weaponPos = Enemy.GetComponentInChildren<Transform>().position; //Get position of projectile ?
         playerHitBox = Player.GetComponent<Collider2D>();
     }
     //Score = -time + dps + dodged + reaction + potionsNotUsed + HP (lower is better)   
