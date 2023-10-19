@@ -4,18 +4,22 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
+    //-------------------------------------------------------------------//
+    // IMPORTANT: THIS SCRIPT NEED TO BE MODIFIED FOR EACH KIND OF ENEMY //
+    //-------------------------------------------------------------------//
+
     // Reference the skills to use below
     // Can be ignored
     
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         
     }
@@ -25,14 +29,14 @@ public class EnemyAttack : MonoBehaviour
 
     }
     //Belows are for different attacks, refenrence using GetComponent<>;
-    //If not used, delete, add void Attack_n(){} if needing more;
-    void Attack_1(){
+    //If not used, call Attack_1() inside, add void Attack_n(){} if needing more;
+    private void Attack_1(){
 
     }
-    void Attack_2(){
+    private void Attack_2(){
 
     }
-    void Attack_3(){
+    private void Attack_3(){
 
     }
 }
