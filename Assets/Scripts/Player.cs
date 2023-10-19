@@ -1,109 +1,130 @@
 using System.Collections;
 using System.Collections.Generic;
-using Spine.Unity;
-using UnityEditor;
-using UnityEditor.Playables;
-using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.XR;
+using Spine.Unity;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private GameObject hand;
-    [SerializeField] private float currentHealth = 0f;
-    [SerializeField] private float maxHealth = 100f;
-    [SerializeField] private float Attack = 10f;
-    [SerializeField] private float Speed = 10f;
-    [SerializeField] private float Defence = 10f;
-    [SerializeField] private Rigidbody2D Rigidbody2D;
-    [SerializeField] private SkeletonAnimation SkeletonAnimation;
-    [SerializeField] private Slider healthSlider;
-    float current = -1;
+    // Serialized fields for inspector visibility
+    [SerializeField] private GameObject hand;            // Reference to the hand GameObject
+    [SerializeField] private float currentHealth = 0f;  // Current health of the player
+    [SerializeField] private float maxHealth = 100f;    // Maximum health of the player
+    [SerializeField] private float attack = 10f;        // Attack power
+    [SerializeField] private float speed = 10f;         // Movement speed
+    [SerializeField] private float defence = 10f;       // Defense power
+    [SerializeField] private Rigidbody2D rigidBody2D;   // Rigidbody component for physics
+    [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
+    [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
 
-    private bool enableRotateHand = true;
+    private Slider slider;       // The health slider
+    private float current = -1;  // Used to track the player's current movement direction
+    private bool enableRotateHand = true; // Flag to enable/disable hand rotation
+
     private void Start()
     {
-        currentHealth = maxHealth;
-        healthSlider.maxValue = maxHealth;
+        currentHealth = maxHealth;  // Initialize health
+        healthSlider = GameObject.FindGameObjectWithTag("HealthBar"); // Find the health slider GameObject
+
+        if (healthSlider != null)
+        {
+            slider = healthSlider.GetComponent<Slider>(); // Get the Slider component from the health slider
+
+            if (slider != null)
+            {
+                slider.maxValue = maxHealth; // Set the maximum value of the health slider
+            }
+            else
+            {
+                Debug.LogError("Slider component not found on the healthSlider object.");
+            }
+        }
+        else
+        {
+            Debug.LogError("HealthSlider object not found with the 'HealthBar' tag.");
+        }
     }
+
     private void Update()
     {
         if (enableRotateHand)
         {
-            RotateHand();
+            RotateHand(); // Rotate the hand towards the mouse cursor
         }
 
-        
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
-        float horizontalMove = horizontal * Speed;
-        float verticalMove = vertical * Speed * 0.6f;
-        Rigidbody2D.velocity = new Vector2(horizontalMove, verticalMove);
+        float horizontalMove = horizontal * speed;
+        float verticalMove = vertical * speed * 0.6f;
+        rigidBody2D.velocity = new Vector2(horizontalMove, verticalMove); // Apply movement to the player
+
         if (horizontal != 0 || vertical != 0)
         {
-            SkeletonAnimation.AnimationName = "action/run";
-            SkeletonAnimation.timeScale = (horizontal == 0) ? 3.5f : 2.5f;
-
+            skeletonAnimation.AnimationName = "action/run"; // Play run animation
+            skeletonAnimation.timeScale = (horizontal == 0) ? 3.5f : 2.5f; // Adjust animation speed
         }
         else
         {
-            SkeletonAnimation.AnimationName = "action/idle/normal";
-            SkeletonAnimation.timeScale = 1;
+            skeletonAnimation.AnimationName = "action/idle/normal"; // Play idle animation
+            skeletonAnimation.timeScale = 1;
         }
+
         if (horizontal != current && horizontal != 0)
         {
-            transform.Rotate(new Vector3(0, 180, 0));
+            transform.Rotate(new Vector3(0, 180, 0)); // Rotate the player's model based on movement direction
             current = horizontal;
         }
-        if (Input.GetKeyDown(KeyCode.Space)){
-            TakeDamage(20);
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            TakeDamage(20); // Inflict damage to the player
         }
     }
+
     public void UpdateHealth(float mod)
     {
-        currentHealth += mod;
+        currentHealth += mod; // Update player's health
+
         if (currentHealth > maxHealth)
         {
-            currentHealth = maxHealth;
+            currentHealth = maxHealth; // Ensure health doesn't exceed the maximum
         }
         else if (currentHealth <= 0)
         {
-            currentHealth = 0f;
-            Debug.Log("player respawn");
+            currentHealth = 0f; // Player's health reached zero, perform respawn logic
+            Debug.Log("Player respawn");
         }
     }
+
     private void OnGUI()
     {
         float t = Time.deltaTime / 1f;
-        healthSlider.value = Mathf.Lerp(healthSlider.value, currentHealth, t);
-    }
-    private void TakeDamage(int damage){
-        currentHealth -= damage;
-        Debug.Log(currentHealth);
+        slider.value = Mathf.Lerp(slider.value, currentHealth, t); // Smoothly update the health slider value
     }
 
-    private void OnTriggerEnter2D(Collider2D item) 
+    private void TakeDamage(int damage)
+    {
+        currentHealth -= damage; // Apply damage to the player
+        Debug.Log(currentHealth); // Log the current health
+    }
+
+    private void OnTriggerEnter2D(Collider2D item)
     {
         if (item.CompareTag("item"))
         {
-            enableRotateHand = false;
-            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f));
-            item.gameObject.transform.SetParent(hand.transform);
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x-1.01f,hand.transform.position.y-0.02f);
-            // item.gameObject.transform.localRotation = Quaternion.Euler(0, 0, hand.transform.rotation.z + 170);
-            Debug.Log("CaK");
-            enableRotateHand = true;
-        
-        };
-        
+            enableRotateHand = false; // Disable hand rotation temporarily
+            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
+            item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
+            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
+            Debug.Log("Collected item"); // Log the collection of an item
+            enableRotateHand = true; // Re-enable hand rotation
+        }
     }
 
     private void RotateHand()
     {
-        float angle = Utility.AngleTowardsMouse(hand.transform.position);
-        angle -= 180f;
-        hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, angle));
-
+        float angle = Utility.AngleTowardsMouse(hand.transform.position); // Calculate angle towards the mouse cursor
+        angle -= 180f; // Adjust angle
+        hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, angle)); // Apply the calculated rotation to the hand
     }
 }

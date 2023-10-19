@@ -266,7 +266,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 0
+  m_Text: 3
 --- !u!222 &32832974
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -525,14 +525,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: 01-buba-beast
       objectReference: {fileID: 0}
-    - target: {fileID: 1158663965403478466, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 2205260609993247504, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
+      propertyPath: rigidBody2D
+      value: 
+      objectReference: {fileID: 1445099083}
     - target: {fileID: 2205260609993247504, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
       propertyPath: healthSlider
       value: 
-      objectReference: {fileID: 1720944558}
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205260609993247504, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
+      propertyPath: skeletonAnimation
+      value: 
+      objectReference: {fileID: 1445099085}
     - target: {fileID: 4637489613895018590, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.19
@@ -728,7 +732,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 550157867ab4d3c4f8627bae57a13fec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerScore: 0
+  playerScore: 3
   scoreText: {fileID: 32832973}
 --- !u!4 &1215932000
 Transform:
@@ -840,11 +844,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1445099081 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1158663965403478466, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
+--- !u!50 &1445099083 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 6280795500673890595, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
   m_PrefabInstance: {fileID: 1101835993}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1445099085 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4173196996620998195, guid: ac2a5bf41dbd85345b458f567c7ede4a, type: 3}
+  m_PrefabInstance: {fileID: 1101835993}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1496106826
 GameObject:
   m_ObjectHideFlags: 0
@@ -1035,7 +1050,7 @@ GameObject:
   - component: {fileID: 1720944558}
   m_Layer: 5
   m_Name: HealthBar
-  m_TagString: Untagged
+  m_TagString: HealthBar
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1165,7 +1180,7 @@ MonoBehaviour:
   attackRate: 1
   SkeletonAnimation: {fileID: 1765481229}
   skill: {fileID: 1765481227}
-  player: {fileID: 1445099081}
+  player: {fileID: 0}
   hpslide: {fileID: 0}
 --- !u!114 &1765481229
 MonoBehaviour:
