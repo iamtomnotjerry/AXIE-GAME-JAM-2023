@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
-    [SerializeField] private Skill skill;
+    private EnemyAttack enemyAttack;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
@@ -33,6 +33,7 @@ public class Enemy : MonoBehaviour
         //set variables
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
+        enemyAttack = gameObject.GetComponent<EnemyAttack>();
     }
 
     // Update is called once per frame
@@ -70,9 +71,8 @@ public class Enemy : MonoBehaviour
 
         
         if (playerApproached && cooldown <= 0){
-            skill.Attack();
             
-            
+                      
             cooldown = attackRate;
             //attack currently holding, update later;
         }
