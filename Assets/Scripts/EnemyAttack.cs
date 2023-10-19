@@ -20,7 +20,19 @@ public class EnemyAttack : MonoBehaviour
         
     }
 
+    //To call in another script, randomly call Attack_n() using switch case;
     void Attack(){
+
+    }
+    //Belows are for different attacks, refenrence using GetComponent<>;
+    //If not used, delete, add void Attack_n(){} if needing more;
+    void Attack_1(){
+
+    }
+    void Attack_2(){
+
+    }
+    void Attack_3(){
 
     }
 }
