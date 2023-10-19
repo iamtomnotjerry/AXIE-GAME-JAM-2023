@@ -118,6 +118,7 @@ public class Player : MonoBehaviour
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
             Debug.Log("Collected item"); // Log the collection of an item
             enableRotateHand = true; // Re-enable hand rotation
+            item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
         }
     }
 
