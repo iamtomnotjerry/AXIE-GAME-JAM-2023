@@ -2,13 +2,28 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class spawnerPlayerScript : MonoBehaviour
+public class SpawnerPlayerScript : MonoBehaviour
 {
-    public GameObject spawnerPlayer;
+    public List<GameObject> playerPrefabs; // List of player prefabs
+
     // Start is called before the first frame update
     void Start()
     {
-        Instantiate(spawnerPlayer);
-    }
+        if (playerPrefabs.Count > 0)
+        {
+            // Choose a random index from the list
+            int randomIndex = Random.Range(0, playerPrefabs.Count);
 
+            // Specify the position and rotation for the instantiation
+            Vector3 spawnPosition = transform.position; // Use the spawner's position
+            Quaternion spawnRotation = Quaternion.identity; // No rotation
+
+            // Instantiate the player prefab at the specified position and rotation
+            Instantiate(playerPrefabs[randomIndex], spawnPosition, spawnRotation);
+        }
+        else
+        {
+            Debug.LogError("No player prefabs assigned to the list.");
+        }
+    }
 }
