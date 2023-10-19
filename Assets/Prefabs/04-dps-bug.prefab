@@ -34,7 +34,8 @@ Transform:
   m_LocalPosition: {x: -4.97, y: -2.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4542954687719468049}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8146119637369973751
@@ -136,12 +137,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 100
+  hand: {fileID: 8326280575916031268}
+  currentHealth: 0
+  maxHealth: 100
   Attack: 10
   Speed: 5
   Defence: 10
   Rigidbody2D: {fileID: 6916279246994306816}
   SkeletonAnimation: {fileID: 8797999079878169579}
+  healthSlider: {fileID: 0}
 --- !u!58 &5293220767218191280
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -203,4 +207,35 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
+--- !u!1 &8326280575916031268
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4542954687719468049}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4542954687719468049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8326280575916031268}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6863222850522533672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
