@@ -32,7 +32,7 @@ public class EnemyAttack : MonoBehaviour
     }
 
     //To call in another script, randomly call Attack_n() using switch case;
-    void Attack(){
+    public void Attack(){
         int n =1;
         switch(n){
             case 1:
@@ -61,5 +61,6 @@ public class EnemyAttack : MonoBehaviour
     private void Idle(){
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle";
+        Debug.Log("Idle Called");
     }
 }

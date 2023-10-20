@@ -30,7 +30,7 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         //set references
-        player = GameObject.FindWithTag("Player");
+        player = GameObject.FindWithTag("PlayerTargetPoint");
         //set variables
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
@@ -48,7 +48,7 @@ public class Enemy : MonoBehaviour
 
     private void Enemy_movement(){
         //Make enemy move toward player
-        if (!playerApproached){
+        if (!playerApproached && speed > 1){
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
             SkeletonAnimation.loop = true;
             SkeletonAnimation.AnimationName = "action/move-forward";        
@@ -73,7 +73,7 @@ public class Enemy : MonoBehaviour
 
         
         if (playerApproached && cooldown <= 0){
-            //enemyAttack.Attack();
+            enemyAttack.Attack();
                 
             
             cooldown = attackRate;

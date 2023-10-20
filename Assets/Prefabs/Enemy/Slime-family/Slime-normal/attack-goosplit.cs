@@ -15,9 +15,8 @@ public class EnemyAttack_Slime : MonoBehaviour
     }
 
     public void goosplit(){
-        animator.SetBool("goosplit", true);
+        animator.SetTrigger("goosplit");
         skeletonAnimation.loop = false;
         skeletonAnimation.AnimationName = "attack/melee/goo-split";
-        animator.SetBool("goosplit", false);
     }
 }
