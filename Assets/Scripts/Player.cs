@@ -79,6 +79,7 @@ public class Player : MonoBehaviour
         {
             TakeDamage(20); // Inflict damage to the player
         }
+        
     }
 
     public void UpdateHealth(float mod)
