@@ -14,7 +14,7 @@ public class EnemyAttack : MonoBehaviour
 
     // End
 
-    [SerializeField] Component attack;
+    [SerializeField] private EnemyAttack_Slime attack;
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
 
@@ -50,13 +50,13 @@ public class EnemyAttack : MonoBehaviour
     //Belows are for different attacks, refenrence using GetComponent<>;
     //If not used, call Attack_{n-1}() inside, add void Attack_n(){} if needing more;
     private void Attack_1(){
-        //Slime.goosplit();
+        attack.goosplit();
     }
     private void Attack_2(){
-        //Slime.goosplit();
+        attack.goosplit();
     }
     private void Attack_3(){
-        //Slime.goosplit();
+        attack.goosplit();
     }
     private void Idle(){
         skeletonAnimation.loop = true;

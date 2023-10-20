@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5220919776856122070}
   - component: {fileID: 5776184857758431038}
   - component: {fileID: 4575374148680526270}
-  - component: {fileID: -4170264782478626902}
+  - component: {fileID: 5811085925536528125}
   m_Layer: 0
   m_Name: Spine GameObject (slime)
   m_TagString: Untagged
@@ -166,7 +166,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-4170264782478626902
+--- !u!114 &5811085925536528125
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,4 +178,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e882e95304a1342acad02d3fe16277, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyAttack: {fileID: 0}
+  attack: {fileID: 0}
