@@ -11,7 +11,7 @@ public class AchievementSys : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        Debug.Log("Achievement Unlocked: Thank you!"); //Enter Achi Thank You here, after the loading screen, only toggle once.
     }
 
     // Update is called once per frame
@@ -32,7 +32,7 @@ public class AchievementSys : MonoBehaviour
             timer = 0;
             if (counter >= playerCPS)
             {
-                Debug.Log("Achivement Unlocked" + " The Mouse Molester"); //Enter Achivement Mouse Molester here
+                Debug.Log("Achievement Unlocked" + " The Mouse Molester"); //Enter Achi Mouse Molester here
             }
             counter = 0;
         }

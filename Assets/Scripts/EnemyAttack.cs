@@ -14,7 +14,6 @@ public class EnemyAttack : MonoBehaviour
 
     // End
 
-    [SerializeField] private EnemyAttack_Slime attack;
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
 
@@ -32,7 +31,7 @@ public class EnemyAttack : MonoBehaviour
     }
 
     //To call in another script, randomly call Attack_n() using switch case;
-    public void Attack(){
+    void Attack(){
         int n =1;
         switch(n){
             case 1:
@@ -50,17 +49,16 @@ public class EnemyAttack : MonoBehaviour
     //Belows are for different attacks, refenrence using GetComponent<>;
     //If not used, call Attack_{n-1}() inside, add void Attack_n(){} if needing more;
     private void Attack_1(){
-        attack.goosplit();
+
     }
     private void Attack_2(){
-        attack.goosplit();
+
     }
     private void Attack_3(){
-        attack.goosplit();
+
     }
     private void Idle(){
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle";
-        Debug.Log("Idle Called");
     }
 }
