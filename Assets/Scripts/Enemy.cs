@@ -14,10 +14,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float speed = 2f;
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
+    [SerializeField] private float coinDropValue_Base = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     private EnemyAttack enemyAttack;
 
-    //Belows are for getting preference from others
+    //Belows are for getting references from others
     [SerializeField] private GameObject player;
     [SerializeField] private Slider hpslide;
 
@@ -34,6 +35,7 @@ public class Enemy : MonoBehaviour
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
         enemyAttack = gameObject.GetComponent<EnemyAttack>();
+        //Coin drop scale to other stats, currently holding
     }
 
     // Update is called once per frame
@@ -71,8 +73,9 @@ public class Enemy : MonoBehaviour
 
         
         if (playerApproached && cooldown <= 0){
+            //enemyAttack.Attack();
+                
             
-                      
             cooldown = attackRate;
             //attack currently holding, update later;
         }
