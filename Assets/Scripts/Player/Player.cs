@@ -118,7 +118,7 @@ public class Player : MonoBehaviour
             item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
-            //item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
+            item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
         }
     }
 
