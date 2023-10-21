@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 7140794886605660063}
   - component: {fileID: 1065206787191285885}
   - component: {fileID: 5220919776856122070}
-  - component: {fileID: 5776184857758431038}
   - component: {fileID: 4575374148680526270}
+  - component: {fileID: -7305176617596685337}
   m_Layer: 0
   m_Name: Spine GameObject (slime)
   m_TagString: Untagged
@@ -123,27 +123,6 @@ MonoBehaviour:
   _animationName: 
   loop: 1
   timeScale: 1
---- !u!114 &5776184857758431038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4840279242057202371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 239ae208783b6194786b96abfc33381d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 2
-  attackRange: 1
-  attackRate: 1
-  SkeletonAnimation: {fileID: 0}
-  skill: {fileID: 0}
-  player: {fileID: 0}
-  hpslide: {fileID: 0}
 --- !u!95 &4575374148680526270
 Animator:
   serializedVersion: 5
@@ -165,3 +144,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-7305176617596685337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840279242057202371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d66f218aae78f4f82a625c2eb72c33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
