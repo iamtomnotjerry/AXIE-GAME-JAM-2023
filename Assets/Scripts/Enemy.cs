@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-public class Enemy : MonoBehaviour
+public class SlimeNormal : MonoBehaviour
 {
     //Belows are for the Enemy itself
     [SerializeField] private float health = 5f;
@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
-    private EnemyAttack enemyAttack;
+    private SlimeNormalAttack enemyAttack;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
@@ -33,7 +33,7 @@ public class Enemy : MonoBehaviour
         //set variables
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
-        enemyAttack = gameObject.GetComponent<EnemyAttack>();
+        enemyAttack = gameObject.GetComponent<SlimeNormalAttack>();
     }
 
     // Update is called once per frame
