@@ -117,9 +117,8 @@ public class Player : MonoBehaviour
             hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
             item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
-            Debug.Log("Collected item"); // Log the collection of an item
             enableRotateHand = true; // Re-enable hand rotation
-            item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
+            //item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
         }
     }
 
