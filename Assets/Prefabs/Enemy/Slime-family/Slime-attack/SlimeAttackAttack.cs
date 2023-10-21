@@ -18,6 +18,7 @@ public class SlimeAttackAttack : MonoBehaviour
         pluck();
         }
     private void pluck(){
+        skeletonAnimation.loop = false;
         animator.SetTrigger("pluck");
         skeletonAnimation.AnimationName = "attack/melee/normal-attack-01";
     }

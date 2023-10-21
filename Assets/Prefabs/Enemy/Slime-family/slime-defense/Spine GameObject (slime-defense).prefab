@@ -138,7 +138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 5
   attack: 2
-  speed: 2
+  speed: 0
   attackRange: 1
   attackRate: 1
   SkeletonAnimation: {fileID: 0}
