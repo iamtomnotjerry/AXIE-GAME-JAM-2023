@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-public class Enemy : MonoBehaviour
+public class Enemy_SlimeNormal : MonoBehaviour
 {
     //Belows are for the Enemy itself
     [SerializeField] private float health = 5f;
