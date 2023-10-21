@@ -111,12 +111,21 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D item)
     {
-        if (item.CompareTag("item"))
+        if (item.CompareTag("itemBow"))
         {
             enableRotateHand = false; // Disable hand rotation temporarily
             hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
             item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
+            enableRotateHand = true; // Re-enable hand rotation
+            //item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
+        }
+        if (item.CompareTag("itemSword"))
+        {
+            enableRotateHand = false; // Disable hand rotation temporarily
+            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
+            item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
+            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 2.01f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
             //item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
         }
