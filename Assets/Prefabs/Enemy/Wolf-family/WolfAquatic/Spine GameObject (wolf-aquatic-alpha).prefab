@@ -16,9 +16,10 @@ GameObject:
   - component: {fileID: -7623825419313521210}
   - component: {fileID: 3366944816057386413}
   - component: {fileID: 5681489232375272459}
+  - component: {fileID: 3018617163603807428}
   m_Layer: 0
   m_Name: Spine GameObject (wolf-aquatic-alpha)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -138,11 +139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4e4319a6daae414ab294835c5d565e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 0.3
-  attackRange: 1
-  attackRate: 4
+  enemy_Stats: {fileID: 3018617163603807428}
   SkeletonAnimation: {fileID: 0}
   enemyAttack: {fileID: -7623825419313521210}
   player: {fileID: 0}
@@ -159,10 +156,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e517e20a1a33cff489ce67e6a6212bbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemy_Stats: {fileID: 3018617163603807428}
   bullet: {fileID: 3105229694030870818}
 --- !u!95 &3366944816057386413
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -176,6 +174,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -189,6 +188,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6051909816849555069}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -212,7 +212,8 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: -0.33732164, y: 1.0393693}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -223,9 +224,25 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 3.0261657, y: 1.7366986}
   m_EdgeRadius: 0
+--- !u!114 &3018617163603807428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051909816849555069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 5
+  attack: 2
+  speed: 2
+  attackRange: 1
+  attackRate: 1
 --- !u!1 &6205119760543724832
 GameObject:
   m_ObjectHideFlags: 0
