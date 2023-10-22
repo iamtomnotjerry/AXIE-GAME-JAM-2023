@@ -271,9 +271,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 5
   attack: 2
-  speed: 2
+  speed: 4
   attackRange: 999
-  attackRate: 1
+  attackRate: 0.7
 --- !u!1 &4384210628338513132
 GameObject:
   m_ObjectHideFlags: 0
