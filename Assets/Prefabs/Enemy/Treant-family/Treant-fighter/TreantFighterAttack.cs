@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using Spine.Unity;
 using UnityEngine;
 
-public class Treant : MonoBehaviour
+public class TreantFighterAttack : MonoBehaviour
 {
+    [SerializeField] GameObject diamond_attack;
+
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
     private Enemy_TreantFighter enemy_TreantFighter;
 
 
     private float floatNumberMemory;
+    private bool idling = true;
     // Start is called before the first frame update
     private void Start()
     {
@@ -21,20 +24,31 @@ public class Treant : MonoBehaviour
         floatNumberMemory = enemy_TreantFighter.speed;
     }
     public void Attack(){
-        
+        if (idling == true){
+            int n = Random.Range(1,6);
+            switch(n){
+                case 1 : diamond(); break;
+                default : smash(); break;
+            }
         }
+    }
     
     private void smash(){
+        idling = false;
         enemy_TreantFighter.speed = 0f;
         skeletonAnimation.loop = false;
         skeletonAnimation.AnimationName = "attack/melee/normal-attack";
+        animator.ResetTrigger("diamond");
         animator.SetTrigger("smash");
     }
     private void diamond(){
+        idling = false;
         enemy_TreantFighter.speed = 0f;
         skeletonAnimation.loop = false;
-        skeletonAnimation.AnimationName = "attack/melee/scratch-attack";
+        skeletonAnimation.AnimationName = "attack/ranged/cast-multi";
+        animator.ResetTrigger("smash");
         animator.SetTrigger("diamond");
+        Instantiate(diamond_attack, enemy_TreantFighter.player_position, transform.rotation);
     }
 
 
@@ -42,5 +56,6 @@ public class Treant : MonoBehaviour
         enemy_TreantFighter.speed = floatNumberMemory;
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle/normal";
+        idling = true;
     }
 }

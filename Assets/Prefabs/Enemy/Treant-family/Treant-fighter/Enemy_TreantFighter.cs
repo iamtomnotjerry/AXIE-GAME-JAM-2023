@@ -16,7 +16,7 @@ public class Enemy_TreantFighter : MonoBehaviour
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
-    [SerializeField] private WolfAlphaAttack enemyAttack;
+    [SerializeField] private TreantFighterAttack enemyAttack;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
@@ -26,6 +26,7 @@ public class Enemy_TreantFighter : MonoBehaviour
     private bool isFlipped = false;
     private bool playerApproached;
     private float cooldown;
+    public Vector2 player_position;
     // Start is called before the first frame update
     private void Start()
     {
@@ -34,6 +35,7 @@ public class Enemy_TreantFighter : MonoBehaviour
         //set variables
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
+        player_position = player.transform.position;
     }
 
     // Update is called once per frame
