@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Spine.Unity;
@@ -6,16 +7,16 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-public class Enemy : MonoBehaviour
+public class Enemy_TreantFighter : MonoBehaviour
 {
     //Belows are for the Enemy itself
     [SerializeField] private float health = 5f;
     [SerializeField] private float attack = 2f;
-    [SerializeField] private float speed = 2f;
+    public float speed = 2f;
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
-    [SerializeField] private SlimeNormalAttack enemyAttack;
+    [SerializeField] private TreantFighterAttack enemyAttack;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
@@ -25,6 +26,7 @@ public class Enemy : MonoBehaviour
     private bool isFlipped = false;
     private bool playerApproached;
     private float cooldown;
+    public Vector2 player_position;
     // Start is called before the first frame update
     private void Start()
     {
@@ -33,19 +35,24 @@ public class Enemy : MonoBehaviour
         //set variables
         cooldown = attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
+        player_position = player.transform.position;
     }
 
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= attackRange;
+        playerApproached = (Math.Abs(transform.position.y - player.transform.position.y) <= attackRange*0.5) && (Math.Abs(transform.position.x - player.transform.position.x) <= attackRange);
         Enemy_movement();
-        Enemy_attack();
+        Enemy_attack_cooldown();            
+        if (attackReady) {
+            attackReady = false;
+            enemyAttack.Attack();
+        }    
     }
 
     private void Enemy_movement(){
         //Make enemy move toward player
-        if (!playerApproached){
+        if (!playerApproached && speed >= 0.05f){
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
             SkeletonAnimation.loop = true;
             SkeletonAnimation.AnimationName = "action/move-forward";        
@@ -62,15 +69,14 @@ public class Enemy : MonoBehaviour
     }
 
 
-
-    private void Enemy_attack(){
+    private bool attackReady = false;
+    private void Enemy_attack_cooldown(){
         if (cooldown > 0){
             cooldown -= Time.deltaTime;
-        }
-
-        
+        }        
         if (playerApproached && cooldown <= 0){
-            enemyAttack.Attack();          
+            attackReady = true;
+      
             cooldown = attackRate;
             //attack currently holding, update later;
         }

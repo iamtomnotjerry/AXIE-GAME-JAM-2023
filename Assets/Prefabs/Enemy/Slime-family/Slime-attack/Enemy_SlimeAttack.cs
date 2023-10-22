@@ -9,11 +9,12 @@ using UnityEngine.Video;
 public class Enemy_SlimeAttack : MonoBehaviour
 {
     //Belows are for the Enemy itself
-    [SerializeField] private float health = 5f;
-    [SerializeField] private float attack = 2f;
-    [SerializeField] private float speed = 2f;
-    [SerializeField] private float attackRange = 1f;
-    [SerializeField] private float attackRate = 1f;
+    // [SerializeField] private float health = 5f;
+    // [SerializeField] private float attack = 2f;
+    // [SerializeField] private float speed = 2f;
+    // [SerializeField] private float attackRange = 2f;
+    // [SerializeField] private float attackRate = 1f;
+    private Enemy_Stats enemy_Stats;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
 
@@ -29,49 +30,57 @@ public class Enemy_SlimeAttack : MonoBehaviour
     private void Start()
     {
         //set references
+        enemy_Stats = GetComponent<Enemy_Stats>();
         player = GameObject.FindWithTag("Player");
         //set variables
-        cooldown = attackRate;
+        cooldown = enemy_Stats.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
     }
 
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= attackRange;
+        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= enemy_Stats.attackRange;
         Enemy_movement();
         Enemy_attack();
     }
 
-    private void Enemy_movement(){
+    private void Enemy_movement()
+    {
         //Make enemy move toward player
-        if (!playerApproached){
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
+        if (!playerApproached)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * enemy_Stats.speed);
             SkeletonAnimation.loop = true;
-            SkeletonAnimation.AnimationName = "action/move-forward";        
+            SkeletonAnimation.AnimationName = "action/move-forward";
         }
         //Make enemy flip horizontally
-        if (!isFlipped && transform.position.x < player.transform.position.x){
+        if (!isFlipped && transform.position.x < player.transform.position.x)
+        {
             isFlipped = true;
-            transform.Rotate(0,180,0);
+            transform.Rotate(0, 180, 0);
         }
-        if (isFlipped && transform.position.x > player.transform.position.x){
+        if (isFlipped && transform.position.x > player.transform.position.x)
+        {
             isFlipped = false;
-            transform.Rotate(0,180,0);
+            transform.Rotate(0, 180, 0);
         }
     }
 
 
 
-    private void Enemy_attack(){
-        if (cooldown > 0){
+    private void Enemy_attack()
+    {
+        if (cooldown > 0)
+        {
             cooldown -= Time.deltaTime;
         }
 
-        
-        if (playerApproached && cooldown <= 0){
-            enemyAttack.Attack();          
-            cooldown = attackRate;
+
+        if (playerApproached && cooldown <= 0)
+        {
+            enemyAttack.Attack();
+            cooldown = enemy_Stats.attackRate;
             //attack currently holding, update later;
         }
     }
@@ -79,11 +88,22 @@ public class Enemy_SlimeAttack : MonoBehaviour
     // TO: check enemy current status like dead, buff, debuff
     // DO NOT: put in Update()
     // RETURNING: dead, ...
-    private string Enemy_status(){
-        if (health <= 0f){
-            return "dead";
-        }
-        //Hold for more status later 
-        return "";
-    }
+    // private string Enemy_status()
+    // {
+    //     if (enemy_Stats.health <= 0f)
+    //     {
+    //         return "dead";
+    //     }
+    //     //Hold for more status later 
+    //     return "";
+    // }
+    // public void TakeDamage(float dmg)
+    // {
+    //     health -= dmg;
+    //     Debug.Log("Enemy Health: " + health);
+    //     if (health <= 0)
+    //     {
+    //         Destroy(gameObject);
+    //     }
+    // }
 }

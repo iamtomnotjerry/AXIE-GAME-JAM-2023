@@ -109,9 +109,9 @@ public class Player : MonoBehaviour
         Debug.Log(currentHealth); // Log the current health
     }
 
-    private void OnTriggerEnter2D(Collider2D item)
+    private void OnCollisionEnter2D(Collision2D item)
     {
-        if (item.CompareTag("itemBow"))
+        if (item.gameObject.CompareTag("itemBow"))
         {
             enableRotateHand = false; // Disable hand rotation temporarily
             hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
@@ -120,14 +120,14 @@ public class Player : MonoBehaviour
             enableRotateHand = true; // Re-enable hand rotation
             item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
         }
-        if (item.CompareTag("itemSword"))
+        if (item.gameObject.CompareTag("itemSword"))
         {
             enableRotateHand = false; // Disable hand rotation temporarily
             hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
             item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 2.01f, hand.transform.position.y - 0.02f); // Position the collected item
+            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
-            //item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
+
         }
     }
 

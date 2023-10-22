@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1438011838454667991}
   - component: {fileID: 1138492592909823471}
+  - component: {fileID: 8017964389959747198}
   m_Layer: 0
   m_Name: SkillHitBox
   m_TagString: Untagged
@@ -40,6 +41,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4010892305520055725}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -63,7 +65,8 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: -0.059158802, y: 0.88080895}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -74,9 +77,22 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 2.117444, y: 1.788784}
   m_EdgeRadius: 0
+--- !u!114 &8017964389959747198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4010892305520055725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf1fd93a85c13f48b354401413e40ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackDamage: 5
+  attackSpeed: 1
 --- !u!1 &4840279242057202371
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,12 +106,13 @@ GameObject:
   - component: {fileID: 1065206787191285885}
   - component: {fileID: 5220919776856122070}
   - component: {fileID: 4575374148680526270}
-  - component: {fileID: 3084855415723576041}
   - component: {fileID: -7305176617596685337}
   - component: {fileID: 1087852497434483059}
+  - component: {fileID: 7911886442955899941}
+  - component: {fileID: 1339335767314010209}
   m_Layer: 0
   m_Name: Spine GameObject (slime)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -205,7 +222,7 @@ MonoBehaviour:
   timeScale: 1
 --- !u!95 &4575374148680526270
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -219,32 +236,12 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3084855415723576041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4840279242057202371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfd26fb0d8e47f142a0b994b8b2474d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 2
-  attackRange: 1
-  attackRate: 1
-  SkeletonAnimation: {fileID: 0}
-  enemyAttack: {fileID: -7305176617596685337}
-  player: {fileID: 0}
-  hpslide: {fileID: 0}
 --- !u!114 &-7305176617596685337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,6 +262,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4840279242057202371}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -288,7 +286,8 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0.018435597, y: 0.34708804}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -299,6 +298,38 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 0.8887794, y: 0.67702997}
   m_EdgeRadius: 0
+--- !u!114 &7911886442955899941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840279242057202371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77da371af64849b4c924745de7078aba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SkeletonAnimation: {fileID: 0}
+  enemyAttack: {fileID: -7305176617596685337}
+  player: {fileID: 0}
+  hpslide: {fileID: 0}
+--- !u!114 &1339335767314010209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840279242057202371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 5
+  attack: 2
+  speed: 2
+  attackRange: 2
+  attackRate: 1
