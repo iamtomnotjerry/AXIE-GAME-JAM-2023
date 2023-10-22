@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
     [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
 
+
     private Slider slider;       // The health slider
     private float current = -1;  // Used to track the player's current movement direction
     private bool enableRotateHand = true; // Flag to enable/disable hand rotation
@@ -76,11 +77,6 @@ public class Player : MonoBehaviour
             current = horizontal;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            TakeDamage(20); // Inflict damage to the player
-        }
-        
     }
 
     public void UpdateHealth(float mod)
@@ -107,7 +103,6 @@ public class Player : MonoBehaviour
     private void TakeDamage(float damage)
     {
         currentHealth -= damage; // Apply damage to the player
-        Debug.Log(currentHealth); // Log the current health
     }
 
     private void OnCollisionEnter2D(Collision2D item)
@@ -132,8 +127,10 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other){
-        if (other.gameObject.CompareTag("EnemyAttack")){
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("EnemyAttack"))
+        {
             float dmgTaken = other.GetComponentInParent<Enemy_Stats>().attack;
             TakeDamage(dmgTaken);
         }

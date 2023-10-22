@@ -1,32 +1,59 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Enemy_Stats : MonoBehaviour
 {
+    [SerializeField] private float currentHealth = 0f;  // Current health of the player
     [SerializeField] public float health = 5f;
     [SerializeField] public float attack = 2f;
     [SerializeField] public float speed = 2f;
     [SerializeField] public float attackRange = 1f;
     [SerializeField] public float attackRate = 1f;
-    // Start is called before the first frame update
+    [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
+
+    private Slider slider;       // The health slider
+
     void Start()
     {
-        //none
+        currentHealth = health;  // Initialize health
+        healthSlider = GameObject.FindGameObjectWithTag("HealthEnemyBar"); // Find the health slider GameObject
+
+        if (healthSlider != null)
+        {
+            slider = healthSlider.GetComponent<Slider>(); // Get the Slider component from the health slider
+
+            if (slider != null)
+            {
+                slider.maxValue = health; // Set the maximum value of the health slider
+                slider.value = currentHealth; // Set the initial value of the health slider
+            }
+            else
+            {
+                Debug.LogError("Slider component not found on the healthSlider object.");
+            }
+        }
+        else
+        {
+            Debug.LogError("HealthSlider object not found with the 'HealthEnemyBar' tag.");
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        //none
+        // Update the slider value directly in the Update method
+        slider.value = currentHealth;
     }
+
     public void TakeDamage(float dmg)
     {
-        health -= dmg;
-        Debug.Log("Enemy Health: " + health);
-        if (health <= 0)
+        currentHealth -= dmg;
+        Debug.Log("Enemy Health: " + currentHealth);
+        if (currentHealth <= 0)
         {
             Destroy(gameObject);
+            GetComponent<LootBag>().InstantiateLoot(transform.position);
         }
     }
 }
