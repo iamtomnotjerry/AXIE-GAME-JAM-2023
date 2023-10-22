@@ -95,4 +95,13 @@ public class Enemy_SlimeAttack : MonoBehaviour
         //Hold for more status later 
         return "";
     }
+    public void TakeDamage(float dmg)
+    {
+        health -= dmg;
+        Debug.Log("Enemy Health: " + health);
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+        }
+    }
 }
