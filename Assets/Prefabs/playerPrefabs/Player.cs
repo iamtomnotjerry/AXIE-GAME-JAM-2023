@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Spine.Unity;
+using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
@@ -103,7 +104,7 @@ public class Player : MonoBehaviour
         slider.value = Mathf.Lerp(slider.value, currentHealth, t); // Smoothly update the health slider value
     }
 
-    private void TakeDamage(int damage)
+    private void TakeDamage(float damage)
     {
         currentHealth -= damage; // Apply damage to the player
         Debug.Log(currentHealth); // Log the current health
@@ -128,6 +129,13 @@ public class Player : MonoBehaviour
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
 
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other){
+        if (other.gameObject.CompareTag("EnemyAttack")){
+            float dmgTaken = other.GetComponentInParent<Enemy_Stats>().attack;
+            TakeDamage(dmgTaken);
         }
     }
 

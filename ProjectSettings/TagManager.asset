@@ -9,6 +9,7 @@ TagManager:
   - itemBow
   - itemSword
   - Enemy
+  - EnemyAttack
   layers:
   - Default
   - TransparentFX
