@@ -8,12 +8,13 @@ using UnityEngine.Video;
 
 public class Enemy_SlimeNormal : MonoBehaviour
 {
-    //Belows are for the Enemy itself
-    [SerializeField] private float health = 5f;
-    [SerializeField] private float attack = 2f;
-    [SerializeField] private float speed = 2f;
-    [SerializeField] private float attackRange = 1f;
-    [SerializeField] private float attackRate = 1f;
+    // //Belows are for the Enemy itself
+    // [SerializeField] private float health = 5f;
+    // [SerializeField] private float attack = 2f;
+    // [SerializeField] private float speed = 2f;
+    // [SerializeField] private float attackRange = 1f;
+    // [SerializeField] private float attackRate = 1f;
+    private Enemy_Stats enemy_Stats;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeNormalAttack enemyAttack;
 
@@ -30,15 +31,16 @@ public class Enemy_SlimeNormal : MonoBehaviour
     {
         //set references
         player = GameObject.FindWithTag("Player");
+        enemy_Stats = GetComponent<Enemy_Stats>();
         //set variables
-        cooldown = attackRate;
+        cooldown = enemy_Stats.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
     }
 
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= attackRange;
+        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= enemy_Stats.attackRange;
         Enemy_movement();
         Enemy_attack();
     }
@@ -46,7 +48,7 @@ public class Enemy_SlimeNormal : MonoBehaviour
     private void Enemy_movement(){
         //Make enemy move toward player
         if (!playerApproached){
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
+            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * enemy_Stats.speed); 
             SkeletonAnimation.loop = true;
             SkeletonAnimation.AnimationName = "action/move-forward";        
         }
@@ -71,19 +73,19 @@ public class Enemy_SlimeNormal : MonoBehaviour
         
         if (playerApproached && cooldown <= 0){
             enemyAttack.Attack();          
-            cooldown = attackRate;
+            cooldown = enemy_Stats.attackRate;
             //attack currently holding, update later;
         }
     }
 
     // TO: check enemy current status like dead, buff, debuff
     // DO NOT: put in Update()
-    // RETURNING: dead, ...
-    private string Enemy_status(){
-        if (health <= 0f){
-            return "dead";
-        }
-        //Hold for more status later 
-        return "";
-    }
+    // // RETURNING: dead, ...
+    // private string Enemy_status(){
+    //     if (health <= 0f){
+    //         return "dead";
+    //     }
+    //     //Hold for more status later 
+    //     return "";
+    // }
 }

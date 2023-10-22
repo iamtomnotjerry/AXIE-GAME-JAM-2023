@@ -105,10 +105,11 @@ GameObject:
   - component: {fileID: 3802666354198724367}
   - component: {fileID: 2065324192581289912}
   - component: {fileID: 453876459140061629}
-  - component: {fileID: -6219965859113039094}
   - component: {fileID: 1457296213238271698}
+  - component: {fileID: -1195630719844356602}
   - component: {fileID: 7594499626191443645}
   - component: {fileID: 4623031031190971711}
+  - component: {fileID: -5605807291780260799}
   m_Layer: 0
   m_Name: Spine GameObject (slime-attack)
   m_TagString: Enemy
@@ -219,7 +220,19 @@ MonoBehaviour:
   _animationName: 
   loop: 0
   timeScale: 1
---- !u!114 &-6219965859113039094
+--- !u!114 &1457296213238271698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8368815365131534832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3521b8f55044ee14f8f509ce939973f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-1195630719844356602
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -236,22 +249,10 @@ MonoBehaviour:
   speed: 2
   attackRange: 2
   attackRate: 1
-  SkeletonAnimation: {fileID: 453876459140061629}
-  enemyAttack: {fileID: 1457296213238271698}
+  SkeletonAnimation: {fileID: 0}
+  enemyAttack: {fileID: 0}
   player: {fileID: 0}
   hpslide: {fileID: 0}
---- !u!114 &1457296213238271698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8368815365131534832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3521b8f55044ee14f8f509ce939973f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &7594499626191443645
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -320,3 +321,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-5605807291780260799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8368815365131534832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 5
+  attack: 2
+  speed: 2
+  attackRange: 1
+  attackRate: 1
