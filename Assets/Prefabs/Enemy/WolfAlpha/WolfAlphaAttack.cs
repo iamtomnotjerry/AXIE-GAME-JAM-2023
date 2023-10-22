@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using Spine.Unity;
 using UnityEngine;
 
-public class WolfAquaticAttack : MonoBehaviour
+public class WolfAlphaAttack : MonoBehaviour
 {
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
-    private Enemy_WolfAquatic enemy_WolfAquatic;
+    private Enemy_Stats enemy_Stats;
 
-    [SerializeField] private ParticleSystem bullet;
 
     private float floatNumberMemory;
     // Start is called before the first frame update
@@ -17,28 +16,24 @@ public class WolfAquaticAttack : MonoBehaviour
     {
         skeletonAnimation = GetComponent<SkeletonAnimation>();
         animator = GetComponent<Animator>();
-        enemy_WolfAquatic = GetComponent<Enemy_WolfAquatic>();
+        enemy_Stats = GetComponent<Enemy_Stats>();
 
-        floatNumberMemory = enemy_WolfAquatic.speed;
+        floatNumberMemory = enemy_Stats.speed;
     }
     public void Attack(){
-        cast();
+        scratch();
         }
     
-    private void cast(){
-        enemy_WolfAquatic.speed = 0f;
+    private void scratch(){
+        enemy_Stats.speed = 0f;
         skeletonAnimation.loop = false;
-        skeletonAnimation.AnimationName = "defense/high-cast";
-        animator.SetTrigger("spray");
+        skeletonAnimation.AnimationName = "attack/melee/scratch-attack";
+        animator.SetTrigger("scratch");
     }
 
     private void idle(){
-        enemy_WolfAquatic.speed = floatNumberMemory;
+        enemy_Stats.speed = floatNumberMemory;
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle/normal";
-    }
-
-    private void Bullet(){
-        bullet.Play();
     }
 }
