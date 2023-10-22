@@ -145,4 +145,9 @@ public class Player : MonoBehaviour
         angle -= 180f; // Adjust angle
         hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, angle)); // Apply the calculated rotation to the hand
     }
+
+    //Special damage source
+    public void ParticleDamage(float damage){
+        TakeDamage(damage);
+    }
 }
