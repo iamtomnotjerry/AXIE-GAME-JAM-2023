@@ -12,7 +12,7 @@ public class Enemy_WolfAquatic : MonoBehaviour
     //Belows are for the Enemy itself
     [SerializeField] private float health = 5f;
     [SerializeField] private float attack = 2f;
-    [SerializeField] private float speed = 2f;
+    public float speed = 2f;
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
@@ -41,12 +41,16 @@ public class Enemy_WolfAquatic : MonoBehaviour
     {
         playerApproached = (Math.Abs(transform.position.y - player.transform.position.y) <= attackRange*0.5) && (Math.Abs(transform.position.x - player.transform.position.x) <= attackRange*8);
         Enemy_movement();
-        Enemy_attack();
+        Enemy_attack_cooldown();            
+        if (attackReady) {
+            attackReady = false;
+            enemyAttack.Attack();
+        }    
     }
 
     private void Enemy_movement(){
         //Make enemy move toward player
-        if (!playerApproached){
+        if (!playerApproached && speed >= 0.05f){
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
             SkeletonAnimation.loop = true;
             SkeletonAnimation.AnimationName = "action/move-forward";        
@@ -63,15 +67,14 @@ public class Enemy_WolfAquatic : MonoBehaviour
     }
 
 
-
-    private void Enemy_attack(){
+    private bool attackReady = false;
+    private void Enemy_attack_cooldown(){
         if (cooldown > 0){
             cooldown -= Time.deltaTime;
-        }
-
-        
+        }        
         if (playerApproached && cooldown <= 0){
-            enemyAttack.Attack();          
+            attackReady = true;
+      
             cooldown = attackRate;
             //attack currently holding, update later;
         }
