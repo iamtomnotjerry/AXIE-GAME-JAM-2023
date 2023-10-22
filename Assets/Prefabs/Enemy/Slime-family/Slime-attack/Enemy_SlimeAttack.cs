@@ -12,7 +12,7 @@ public class Enemy_SlimeAttack : MonoBehaviour
     [SerializeField] private float health = 5f;
     [SerializeField] private float attack = 2f;
     [SerializeField] private float speed = 2f;
-    [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float attackRange = 2f;
     [SerializeField] private float attackRate = 1f;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
@@ -43,34 +43,41 @@ public class Enemy_SlimeAttack : MonoBehaviour
         Enemy_attack();
     }
 
-    private void Enemy_movement(){
+    private void Enemy_movement()
+    {
         //Make enemy move toward player
-        if (!playerApproached){
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed); 
+        if (!playerApproached)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed);
             SkeletonAnimation.loop = true;
-            SkeletonAnimation.AnimationName = "action/move-forward";        
+            SkeletonAnimation.AnimationName = "action/move-forward";
         }
         //Make enemy flip horizontally
-        if (!isFlipped && transform.position.x < player.transform.position.x){
+        if (!isFlipped && transform.position.x < player.transform.position.x)
+        {
             isFlipped = true;
-            transform.Rotate(0,180,0);
+            transform.Rotate(0, 180, 0);
         }
-        if (isFlipped && transform.position.x > player.transform.position.x){
+        if (isFlipped && transform.position.x > player.transform.position.x)
+        {
             isFlipped = false;
-            transform.Rotate(0,180,0);
+            transform.Rotate(0, 180, 0);
         }
     }
 
 
 
-    private void Enemy_attack(){
-        if (cooldown > 0){
+    private void Enemy_attack()
+    {
+        if (cooldown > 0)
+        {
             cooldown -= Time.deltaTime;
         }
 
-        
-        if (playerApproached && cooldown <= 0){
-            enemyAttack.Attack();          
+
+        if (playerApproached && cooldown <= 0)
+        {
+            enemyAttack.Attack();
             cooldown = attackRate;
             //attack currently holding, update later;
         }
@@ -79,8 +86,10 @@ public class Enemy_SlimeAttack : MonoBehaviour
     // TO: check enemy current status like dead, buff, debuff
     // DO NOT: put in Update()
     // RETURNING: dead, ...
-    private string Enemy_status(){
-        if (health <= 0f){
+    private string Enemy_status()
+    {
+        if (health <= 0f)
+        {
             return "dead";
         }
         //Hold for more status later 
