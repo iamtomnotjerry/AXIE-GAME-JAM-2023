@@ -21,8 +21,8 @@ public class swordAttack : MonoBehaviour
         if (other.gameObject.tag == "Enemy")
         {
             Debug.Log("Enemy attacked");
-            Enemy_SlimeAttack Enemy_SlimeAttack = other.gameObject.GetComponent<Enemy_SlimeAttack>();
-            Enemy_SlimeAttack.TakeDamage(SwordDamage);
+            Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
+            Enemy_Stats.TakeDamage(SwordDamage);
         }
     }
 }

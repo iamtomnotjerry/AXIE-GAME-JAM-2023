@@ -108,8 +108,8 @@ GameObject:
   - component: {fileID: 4575374148680526270}
   - component: {fileID: -7305176617596685337}
   - component: {fileID: 1087852497434483059}
-  - component: {fileID: -6494158389619260546}
-  - component: {fileID: -9078831403122055946}
+  - component: {fileID: 7911886442955899941}
+  - component: {fileID: 1339335767314010209}
   m_Layer: 0
   m_Name: Spine GameObject (slime)
   m_TagString: Enemy
@@ -300,7 +300,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8887794, y: 0.67702997}
   m_EdgeRadius: 0
---- !u!114 &-6494158389619260546
+--- !u!114 &7911886442955899941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840279242057202371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77da371af64849b4c924745de7078aba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SkeletonAnimation: {fileID: 0}
+  enemyAttack: {fileID: -7305176617596685337}
+  player: {fileID: 0}
+  hpslide: {fileID: 0}
+--- !u!114 &1339335767314010209
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -315,26 +331,5 @@ MonoBehaviour:
   health: 5
   attack: 2
   speed: 2
-  attackRange: 1
+  attackRange: 2
   attackRate: 1
---- !u!114 &-9078831403122055946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4840279242057202371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77da371af64849b4c924745de7078aba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 2
-  attackRange: 1
-  attackRate: 1
-  SkeletonAnimation: {fileID: 0}
-  enemyAttack: {fileID: -7305176617596685337}
-  player: {fileID: 0}
-  hpslide: {fileID: 0}

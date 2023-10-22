@@ -244,13 +244,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512ffe36d525e0945bc1f0c312827c88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 2
-  attackRange: 2
-  attackRate: 1
   SkeletonAnimation: {fileID: 0}
-  enemyAttack: {fileID: 0}
+  enemyAttack: {fileID: 1457296213238271698}
   player: {fileID: 0}
   hpslide: {fileID: 0}
 --- !u!61 &7594499626191443645
@@ -336,5 +331,5 @@ MonoBehaviour:
   health: 5
   attack: 2
   speed: 2
-  attackRange: 1
+  attackRange: 2
   attackRate: 1
