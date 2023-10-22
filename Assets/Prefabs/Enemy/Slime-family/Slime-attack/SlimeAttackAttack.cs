@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using Spine.Unity;
+using UnityEditor;
 using UnityEngine;
 
 public class SlimeAttackAttack : MonoBehaviour
 {
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
+
 
     // Start is called before the first frame update
     private void Start()
