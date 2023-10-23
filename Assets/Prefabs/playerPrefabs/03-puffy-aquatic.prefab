@@ -137,16 +137,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hand: {fileID: 6632770221130556427}
-  currentHealth: 0
-  maxHealth: 100
-  attack: 10
-  speed: 10
-  defence: 10
   rigidBody2D: {fileID: 6379685590218863531}
   skeletonAnimation: {fileID: 1205473905473077348}
+  speed: 10
   healthSlider: {fileID: 0}
-  QIInvScript: {fileID: 0}
+  currentHealth: 0
+  maxHealth: 150
+  attack: 0.5
+  defence: 1
+  currentExperience: 0
+  maxExperience: 100
+  currentLevel: 1
+  hand: {fileID: 6632770221130556427}
 --- !u!50 &6379685590218863531
 Rigidbody2D:
   serializedVersion: 4

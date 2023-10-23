@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6915332177774318843}
   m_Layer: 0
   m_Name: SkillHitBox
-  m_TagString: Untagged
+  m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40,6 +40,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6357145734205796606}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -61,9 +62,10 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: -1.5820338, y: 1.2528242}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -74,7 +76,6 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 4.1640673, y: 3.5056484}
   m_EdgeRadius: 0
 --- !u!1 &8173436388662482369
@@ -93,9 +94,10 @@ GameObject:
   - component: {fileID: 6178378422360225567}
   - component: {fileID: -7525453349140246279}
   - component: {fileID: 811282567022099192}
+  - component: {fileID: 6601189652665812463}
   m_Layer: 0
   m_Name: Spine GameObject (wolf-alpha)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -211,6 +213,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8173436388662482369}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -234,7 +237,8 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: -0.09060025, y: 1.2062569}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -245,7 +249,6 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 3.0052433, y: 2.0179195}
   m_EdgeRadius: 0
 --- !u!114 &6178378422360225567
@@ -260,11 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5be21bb391328b64dbee399f12bf2288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 5
-  attack: 2
-  speed: 2
-  attackRange: 1
-  attackRate: 1
+  enemy_Stats: {fileID: 6601189652665812463}
   SkeletonAnimation: {fileID: 0}
   enemyAttack: {fileID: -7525453349140246279}
   player: {fileID: 0}
@@ -281,9 +280,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e51e5186cbaad4491d08aa6f5357ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemy_Stats: {fileID: 6601189652665812463}
 --- !u!95 &811282567022099192
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -297,8 +297,26 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6601189652665812463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8173436388662482369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 5
+  attack: 2
+  speed: 2
+  attackRange: 2.5
+  attackRate: 1
