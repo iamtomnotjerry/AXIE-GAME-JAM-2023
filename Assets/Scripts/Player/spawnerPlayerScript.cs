@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using XEntity.InventoryItemSystem;
 
 public class SpawnerPlayerScript : MonoBehaviour
 {
     public List<GameObject> playerPrefabs; // List of player prefabs
 
     public bool playerSpawned = false;
+    [SerializeField] private GameObject container;
 
     // Start is called before the first frame update
     void Start()
@@ -23,6 +25,7 @@ public class SpawnerPlayerScript : MonoBehaviour
             // Instantiate the player prefab at the specified position and rotation
             Instantiate(playerPrefabs[randomIndex], spawnPosition, spawnRotation);
             playerSpawned = true;
+            container.GetComponent<ItemContainer>().GetInteractor();
         }
         else
         {

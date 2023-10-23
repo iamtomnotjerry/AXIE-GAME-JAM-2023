@@ -9,8 +9,6 @@ TagManager:
   - itemBow
   - itemSword
   - Enemy
-  - healthPotion
-  - Inventory
   - EnemyAttack
   - HealthEnemyBar
   - ExpBar
@@ -24,7 +22,7 @@ TagManager:
   - UI
   - Player
   - PlayerProjecttile
-  - Inventory
+  - 
   - 
   - 
   - 

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4432561093635431628}
   - component: {fileID: 5685150292993254377}
   - component: {fileID: 6721190962583240137}
+  - component: {fileID: 7402560625131455412}
   m_Layer: 0
   m_Name: 06-momo-bird
   m_TagString: Player
