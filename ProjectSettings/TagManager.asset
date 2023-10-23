@@ -11,6 +11,8 @@ TagManager:
   - Enemy
   - EnemyAttack
   - HealthEnemyBar
+  - ExpBar
+  - LevelText
   layers:
   - Default
   - TransparentFX
