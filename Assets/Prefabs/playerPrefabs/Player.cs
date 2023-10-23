@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 using TMPro;
 
 public class Player : MonoBehaviour
-{
+{    
     [Header("Player Movement")]
     [SerializeField] private Rigidbody2D rigidBody2D;   // Rigidbody component for physics
     [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
@@ -20,7 +20,6 @@ public class Player : MonoBehaviour
         float horizontalMove = horizontal * speed;
         float verticalMove = vertical * speed * 0.6f;
         rigidBody2D.velocity = new Vector2(horizontalMove, verticalMove); // Apply movement to the player
-
         if (horizontal != 0 || vertical != 0)
         {
             skeletonAnimation.AnimationName = "action/run"; // Play run animation
@@ -43,6 +42,7 @@ public class Player : MonoBehaviour
     private Slider slider;// The health slider
     [SerializeField] private float currentHealth = 0f;  // Current health of the player
     [SerializeField] private float maxHealth = 100f;    // Maximum health of the player
+    
     private void OnGUI()
     {
         float t = Time.deltaTime / 1f;
@@ -198,8 +198,8 @@ public class Player : MonoBehaviour
             item.gameObject.GetComponent<swordAttack>().PlayerAttackDam = attack;
 
         }
+            
     }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("EnemyAttack"))
