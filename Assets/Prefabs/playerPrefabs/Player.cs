@@ -16,16 +16,17 @@ public class Player : MonoBehaviour
     [SerializeField] private Rigidbody2D rigidBody2D;   // Rigidbody component for physics
     [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
-
     private Slider slider;       // The health slider
     private float current = -1;  // Used to track the player's current movement direction
     private bool enableRotateHand = true; // Flag to enable/disable hand rotation
 
+    private void Awake()
+    {
+        healthSlider = GameObject.FindGameObjectWithTag("HealthBar"); // Find the health slider GameObject
+    }
     private void Start()
     {
         currentHealth = maxHealth;  // Initialize health
-        healthSlider = GameObject.FindGameObjectWithTag("HealthBar"); // Find the health slider GameObject
-
         if (healthSlider != null)
         {
             slider = healthSlider.GetComponent<Slider>(); // Get the Slider component from the health slider
@@ -127,10 +128,9 @@ public class Player : MonoBehaviour
             item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
-
         }
+            
     }
-
     private void RotateHand()
     {
         float angle = Utility.AngleTowardsMouse(hand.transform.position); // Calculate angle towards the mouse cursor

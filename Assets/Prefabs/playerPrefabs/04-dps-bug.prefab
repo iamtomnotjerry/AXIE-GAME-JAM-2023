@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 3182090565193683896}
   - component: {fileID: 5293220767218191280}
   - component: {fileID: 6916279246994306816}
-  - component: {fileID: -3851139009403495459}
   m_Layer: 0
   m_Name: 04-dps-bug
   m_TagString: Player
@@ -147,6 +146,7 @@ MonoBehaviour:
   rigidBody2D: {fileID: 6916279246994306816}
   skeletonAnimation: {fileID: 8797999079878169579}
   healthSlider: {fileID: 0}
+  QIInvScript: {fileID: 0}
 --- !u!58 &5293220767218191280
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -210,20 +210,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &-3851139009403495459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 55251470208711194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b95cc55de8bd0414298605e880f3b734, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainCamera: {fileID: 0}
-  inventory: {fileID: 0}
 --- !u!1 &8326280575916031268
 GameObject:
   m_ObjectHideFlags: 0
