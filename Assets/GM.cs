@@ -33,6 +33,8 @@ public class GM : MonoBehaviour
         PlayerMovement PlayerMovement = newBoss.GetComponent<PlayerMovement>();
         PlayerHand PlayerHand = newBoss.GetComponent<PlayerHand>();
         Rigidbody2D Rigidbody2DBoss = newBoss.GetComponent<Rigidbody2D>();
+        GameObject canvas = newBoss.transform.GetChild(1).gameObject;
+
         if (Rigidbody2DBoss != null)
         {
             Rigidbody2DBoss.bodyType = RigidbodyType2D.Kinematic;
@@ -47,11 +49,18 @@ public class GM : MonoBehaviour
         {
             Destroy(PlayerMovement);
         }
+        if (canvas != null)
+        {
+            Destroy(canvas);
+        }
         Boss bossScript = newBoss.AddComponent<Boss>();
         // Attach BossState script to the new boss object
         BossState bossStateScript = newBoss.AddComponent<BossState>();
 
         BossHand bossHand = newBoss.AddComponent<BossHand>();
+        GetBossStatsToPushToSlider bossStatsToPushToSlider = newBoss.AddComponent<GetBossStatsToPushToSlider>();
+
+        newBoss.gameObject.tag = "Boss";
 
         return newBoss;
     }

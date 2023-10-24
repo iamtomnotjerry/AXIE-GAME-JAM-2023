@@ -23,5 +23,11 @@ public class swordAttack : MonoBehaviour
             Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
             Enemy_Stats.TakeDamage(SwordDamage+PlayerAttackDam);
         }
+        if (other.gameObject.tag == "Boss")
+        {
+            Debug.Log("Boss attacked");
+            other.gameObject.GetComponent<Player>().TakeDamage(SwordDamage+PlayerAttackDam);
+        }
+        
     }
 }
