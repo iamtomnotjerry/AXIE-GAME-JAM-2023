@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   icon: {fileID: 0}
   stackSize: 0
-  bagPrefab: {fileID: 3809763077397756438, guid: 94dfb19498b704349b39fd2a03717f1d, type: 3}
+  bagPrefab: {fileID: 8147351569245588253, guid: 94dfb19498b704349b39fd2a03717f1d, type: 3}
