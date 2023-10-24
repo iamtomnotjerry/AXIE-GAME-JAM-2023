@@ -72,35 +72,10 @@ public class Boss : MonoBehaviour
         {
             cooldown -= Time.deltaTime;
         }
-
-
         if (playerApproached && cooldown <= 0)
         {
             enemyAttack.Attack();
             cooldown = BossState.attackRate;
-            //attack currently holding, update later;
         }
     }
-
-    // TO: check enemy current status like dead, buff, debuff
-    // DO NOT: put in Update()
-    // RETURNING: dead, ...
-    // private string Enemy_status()
-    // {
-    //     if (enemy_Stats.health <= 0f)
-    //     {
-    //         return "dead";
-    //     }
-    //     //Hold for more status later 
-    //     return "";
-    // }
-    // public void TakeDamage(float dmg)
-    // {
-    //     health -= dmg;
-    //     Debug.Log("Enemy Health: " + health);
-    //     if (health <= 0)
-    //     {
-    //         Destroy(gameObject);
-    //     }
-    // } 
 }

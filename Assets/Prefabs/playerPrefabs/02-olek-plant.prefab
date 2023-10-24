@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 7643661924757503731}
   - component: {fileID: 1930513089845864698}
   - component: {fileID: 5739512087402693417}
+  - component: {fileID: -2894780059138128720}
   m_Layer: 0
   m_Name: 02-olek-plant
   m_TagString: Player
@@ -180,7 +181,6 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
-  hand: {fileID: 998079176975131879}
 --- !u!58 &9192986518361913073
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -273,3 +273,17 @@ MonoBehaviour:
   rigidBody2D: {fileID: 7643661924757503731}
   skeletonAnimation: {fileID: 9190488628094189332}
   speed: 10
+--- !u!114 &-2894780059138128720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367526902998037924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9d4e5db5cdaf544daf3d15b892bbb6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 0}
+  hand: {fileID: 998079176975131879}

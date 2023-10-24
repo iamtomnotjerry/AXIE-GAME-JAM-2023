@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6557973531815360665}
   - component: {fileID: -4368754402673151880}
   - component: {fileID: 1237300399339797916}
+  - component: {fileID: -7985266187214189590}
   m_Layer: 0
   m_Name: 03-puffy-aquatic
   m_TagString: Player
@@ -149,7 +150,6 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
-  hand: {fileID: 6632770221130556427}
 --- !u!50 &6379685590218863531
 Rigidbody2D:
   serializedVersion: 4
@@ -242,6 +242,20 @@ MonoBehaviour:
   rigidBody2D: {fileID: 6379685590218863531}
   skeletonAnimation: {fileID: 1205473905473077348}
   speed: 10
+--- !u!114 &-7985266187214189590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450854350482610553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9d4e5db5cdaf544daf3d15b892bbb6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 0}
+  hand: {fileID: 6632770221130556427}
 --- !u!1 &6632770221130556427
 GameObject:
   m_ObjectHideFlags: 0

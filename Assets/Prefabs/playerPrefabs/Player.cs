@@ -42,7 +42,7 @@ public class Player : MonoBehaviour
         TakeDamage(damage);
     }
     [Header("Player Attack Damge")]
-    [SerializeField] private float attack = 10f;        // Attack power
+    [SerializeField] public float attack = 10f;        // Attack power
 
     [Header("Player Defence")]
     [SerializeField] private float defence = 10f;       // Defense power
@@ -102,15 +102,7 @@ public class Player : MonoBehaviour
         return baseExperience + (level - 1) * experiencePerLevel;
     }
 
-    [Header("Player hand")]
-    [SerializeField] private GameObject hand;            // Reference to the hand GameObject
-    private bool enableRotateHand = true; // Flag to enable/disable hand rotation
-    private void RotateHand()
-    {
-        float angle = Utility.AngleTowardsMouse(hand.transform.position); // Calculate angle towards the mouse cursor
-        angle -= 180f; // Adjust angle
-        hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, angle)); // Apply the calculated rotation to the hand
-    }
+    
     private void Start()
     {
         currentHealth = maxHealth;  // Initialize health
@@ -142,34 +134,8 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (enableRotateHand)
-        {
-            RotateHand(); // Rotate the hand towards the mouse cursor
-        }
-
     }
-    private void OnCollisionEnter2D(Collision2D item)
-    {
-        if (item.gameObject.CompareTag("itemBow"))
-        {
-            enableRotateHand = false; // Disable hand rotation temporarily
-            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
-            item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
-            enableRotateHand = true; // Re-enable hand rotation
-            item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
-        }
-        if (item.gameObject.CompareTag("itemSword"))
-        {
-            enableRotateHand = false; // Disable hand rotation temporarily
-            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
-            item.gameObject.transform.SetParent(hand.transform); // Attach the collected item to the hand
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
-            enableRotateHand = true; // Re-enable hand rotation
-            item.gameObject.GetComponent<swordAttack>().PlayerAttackDam = attack;
-
-        }
-    }
+    
 
     private void OnTriggerEnter2D(Collider2D other)
     {

@@ -10,15 +10,15 @@ public class GM : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
         bossPrefab = GameObject.FindWithTag("Player");
-        if ( enemyKilled >= 18 && !bossSpawned)
-        { 
+        if (enemyKilled >= 18 && !bossSpawned)
+        {
             if (bossPrefab != null)
             {
                 spawnBoss();
@@ -31,6 +31,18 @@ public class GM : MonoBehaviour
         Vector3 bossSpawnPosition = transform.position; // Use the GM's position
         GameObject newBoss = Instantiate(bossPrefab, bossSpawnPosition, Quaternion.identity);
         PlayerMovement PlayerMovement = newBoss.GetComponent<PlayerMovement>();
+        PlayerHand PlayerHand = newBoss.GetComponent<PlayerHand>();
+        Rigidbody2D Rigidbody2DBoss = newBoss.GetComponent<Rigidbody2D>();
+        if (Rigidbody2DBoss != null)
+        {
+            Rigidbody2DBoss.bodyType = RigidbodyType2D.Kinematic;
+        }
+
+        if (PlayerHand != null)
+        {
+            Destroy(PlayerHand);
+        }
+
         if (PlayerMovement != null)
         {
             Destroy(PlayerMovement);
@@ -38,6 +50,9 @@ public class GM : MonoBehaviour
         Boss bossScript = newBoss.AddComponent<Boss>();
         // Attach BossState script to the new boss object
         BossState bossStateScript = newBoss.AddComponent<BossState>();
+
+        BossHand bossHand = newBoss.AddComponent<BossHand>();
+
         return newBoss;
     }
 }

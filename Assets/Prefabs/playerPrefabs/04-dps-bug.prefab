@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6916279246994306816}
   - component: {fileID: -3851139009403495459}
   - component: {fileID: -4961907101880625825}
+  - component: {fileID: -3535298307643345436}
   m_Layer: 0
   m_Name: 04-dps-bug
   m_TagString: Player
@@ -149,7 +150,6 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
-  hand: {fileID: 8326280575916031268}
 --- !u!58 &5293220767218191280
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -242,6 +242,20 @@ MonoBehaviour:
   rigidBody2D: {fileID: 6916279246994306816}
   skeletonAnimation: {fileID: 8797999079878169579}
   speed: 10
+--- !u!114 &-3535298307643345436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55251470208711194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9d4e5db5cdaf544daf3d15b892bbb6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 0}
+  hand: {fileID: 8326280575916031268}
 --- !u!1 &8326280575916031268
 GameObject:
   m_ObjectHideFlags: 0
