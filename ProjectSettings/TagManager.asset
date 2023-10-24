@@ -13,6 +13,8 @@ TagManager:
   - HealthEnemyBar
   - ExpBar
   - LevelText
+  - BossHealthBar
+  - Boss
   layers:
   - Default
   - TransparentFX
