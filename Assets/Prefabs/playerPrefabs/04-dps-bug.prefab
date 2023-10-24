@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5293220767218191280}
   - component: {fileID: 6916279246994306816}
   - component: {fileID: -3851139009403495459}
+  - component: {fileID: -4961907101880625825}
   m_Layer: 0
   m_Name: 04-dps-bug
   m_TagString: Player
@@ -138,14 +139,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigidBody2D: {fileID: 6916279246994306816}
-  skeletonAnimation: {fileID: 8797999079878169579}
-  speed: 20
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 50
   attack: 1
   defence: 0.5
+  level: {fileID: 0}
+  ExpSlider: {fileID: 0}
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
@@ -227,6 +227,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 0}
   inventory: {fileID: 0}
+--- !u!114 &-4961907101880625825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55251470208711194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5928250aaa560429cd4e2a223b5816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigidBody2D: {fileID: 6916279246994306816}
+  skeletonAnimation: {fileID: 8797999079878169579}
+  speed: 10
 --- !u!1 &8326280575916031268
 GameObject:
   m_ObjectHideFlags: 0

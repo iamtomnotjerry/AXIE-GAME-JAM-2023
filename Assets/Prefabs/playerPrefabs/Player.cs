@@ -8,36 +8,7 @@ using TMPro;
 
 public class Player : MonoBehaviour
 {
-    [Header("Player Movement")]
-    [SerializeField] private Rigidbody2D rigidBody2D;   // Rigidbody component for physics
-    [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
-    [SerializeField] private float speed = 10f;         // Movement speed
-    private float current = -1;  // Used to track the player's current movement direction
-    private void Move() // Player movement
-    {
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float vertical = Input.GetAxisRaw("Vertical");
-        float horizontalMove = horizontal * speed;
-        float verticalMove = vertical * speed * 0.6f;
-        rigidBody2D.velocity = new Vector2(horizontalMove, verticalMove); // Apply movement to the player
-
-        if (horizontal != 0 || vertical != 0)
-        {
-            skeletonAnimation.AnimationName = "action/run"; // Play run animation
-            skeletonAnimation.timeScale = (horizontal == 0) ? 3.5f : 2.5f; // Adjust animation speed
-        }
-        else
-        {
-            skeletonAnimation.AnimationName = "action/idle/normal"; // Play idle animation
-            skeletonAnimation.timeScale = 1;
-        }
-
-        if (horizontal != current && horizontal != 0)
-        {
-            transform.Rotate(new Vector3(0, 180, 0)); // Rotate the player's model based on movement direction
-            current = horizontal;
-        }
-    }
+    
     [Header("Player Health")]
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
     private Slider slider;// The health slider
@@ -175,7 +146,7 @@ public class Player : MonoBehaviour
         {
             RotateHand(); // Rotate the hand towards the mouse cursor
         }
-        Move();
+
     }
     private void OnCollisionEnter2D(Collision2D item)
     {
