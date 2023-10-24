@@ -508,7 +508,6 @@ MonoBehaviour:
   - {fileID: 704734332777457259, guid: 79fe67915b336144ebe8cc98acecbd43, type: 3}
   - {fileID: 1634323167909755178, guid: 171fe62c8ba6b3346bc0e2377f39760b, type: 3}
   playerSpawned: 0
-  container: {fileID: 0}
 --- !u!4 &457352184
 Transform:
   m_ObjectHideFlags: 0
