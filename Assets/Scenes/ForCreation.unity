@@ -130,7 +130,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1243474459863584, guid: b8cba1113eab4ae41951ebb3c43200d1, type: 3}
       propertyPath: m_Name
-      value: ShieldSoftPurple
+      value: Sweeper
       objectReference: {fileID: 0}
     - target: {fileID: 1243474459863584, guid: b8cba1113eab4ae41951ebb3c43200d1, type: 3}
       propertyPath: m_IsActive
@@ -150,11 +150,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850216584067524, guid: b8cba1113eab4ae41951ebb3c43200d1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20.697124
+      value: 20.79
       objectReference: {fileID: 0}
     - target: {fileID: 4850216584067524, guid: b8cba1113eab4ae41951ebb3c43200d1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.068761215
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 4850216584067524, guid: b8cba1113eab4ae41951ebb3c43200d1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -227,7 +227,7 @@ Animator:
   m_GameObject: {fileID: 5589291}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 45a16cec63a6afc44ad7cdb9d84c93d3, type: 2}
+  m_Controller: {fileID: 9100000, guid: 6b6551c7d61c05140ba4b062c01319d5, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
