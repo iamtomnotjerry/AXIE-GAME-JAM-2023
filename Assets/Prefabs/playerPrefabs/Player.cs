@@ -12,10 +12,11 @@ public class Player : MonoBehaviour
     [Header("Player Health")]
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
     private Slider slider;// The health slider
-    [SerializeField] private float currentHealth = 0f;  // Current health of the player
-    [SerializeField] private float maxHealth = 100f;    // Maximum health of the player
+    [SerializeField] public float currentHealth = 0f;  // Current health of the player
+    [SerializeField] public float maxHealth = 100f;    // Maximum health of the player
     private void OnGUI()
     {
+        if (gameObject.tag != "Player") return;
         float t = Time.deltaTime / 1f;
         slider.value = Mathf.Lerp(slider.value, currentHealth, t); // Smoothly update the health slider value
     }
@@ -31,11 +32,11 @@ public class Player : MonoBehaviour
             currentHealth = 0f; // Player's health reached zero, perform respawn logic
         }
     }
-    private void TakeDamage(float damage)
+    public void TakeDamage(float damage)
     {
         damage = damage - defence;
         currentHealth -= damage; // Apply damage to the player
-        Debug.Log(currentHealth);
+        //Debug.Log(currentHealth);
     }
     public void ParticleDamage(float damage)
     {
@@ -106,7 +107,7 @@ public class Player : MonoBehaviour
     private void Start()
     {
         currentHealth = maxHealth;  // Initialize health
-        healthSlider = GameObject.FindGameObjectWithTag("HealthBar"); // Find the health slider GameObject
+        healthSlider = transform.GetChild(1).GetChild(0).gameObject; // Find the health slider GameObject
         ExpSlider = GameObject.FindGameObjectWithTag("ExpBar");
         level = GameObject.FindGameObjectWithTag("LevelText");
         sliderExp = ExpSlider.GetComponent<Slider>();

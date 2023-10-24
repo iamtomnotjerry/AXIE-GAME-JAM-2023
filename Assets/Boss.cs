@@ -1,17 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using Spine.Unity;
 using Unity.VisualScripting;
-using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class Boss : MonoBehaviour
 {
+
     private BossState BossState;
+    [SerializeField] private Player theBoss;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
 
