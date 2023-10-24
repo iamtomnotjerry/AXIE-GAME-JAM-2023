@@ -15,6 +15,7 @@ TagManager:
   - LevelText
   - BossHealthBar
   - Boss
+  - BossAttack
   layers:
   - Default
   - TransparentFX

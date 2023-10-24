@@ -53,6 +53,9 @@ public class GM : MonoBehaviour
         {
             Destroy(canvas);
         }
+
+        EnableBossHealthBar();
+
         Boss bossScript = newBoss.AddComponent<Boss>();
         // Attach BossState script to the new boss object
         BossState bossStateScript = newBoss.AddComponent<BossState>();
@@ -61,7 +64,14 @@ public class GM : MonoBehaviour
         GetBossStatsToPushToSlider bossStatsToPushToSlider = newBoss.AddComponent<GetBossStatsToPushToSlider>();
 
         newBoss.gameObject.tag = "Boss";
-
+        newBoss.transform.GetChild(0).GetChild(0).gameObject.tag = "BossAttack";
+        newBoss.transform.GetChild(0).GetChild(0).gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
         return newBoss;
+    }
+    private void EnableBossHealthBar(){
+        GameObject bossHealthBar = GameObject.FindGameObjectWithTag("BossHealthBar");
+        bossHealthBar.transform.GetChild(0).gameObject.SetActive(true);
+        bossHealthBar.transform.GetChild(1).gameObject.SetActive(true);
+        bossHealthBar.transform.GetChild(2).gameObject.SetActive(true);
     }
 }
