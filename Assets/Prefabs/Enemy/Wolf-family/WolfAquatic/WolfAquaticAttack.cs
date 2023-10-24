@@ -8,7 +8,6 @@ public class WolfAquaticAttack : MonoBehaviour
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
     private Enemy_WolfAquatic enemy_WolfAquatic;
-    [SerializeField] Enemy_Stats enemy_Stats;
 
     [SerializeField] private ParticleSystem bullet;
 
@@ -20,21 +19,21 @@ public class WolfAquaticAttack : MonoBehaviour
         animator = GetComponent<Animator>();
         enemy_WolfAquatic = GetComponent<Enemy_WolfAquatic>();
 
-        floatNumberMemory = enemy_Stats.speed;
+        floatNumberMemory = enemy_WolfAquatic.speed;
     }
     public void Attack(){
         cast();
         }
     
     private void cast(){
-        enemy_Stats.speed = 0f;
+        enemy_WolfAquatic.speed = 0f;
         skeletonAnimation.loop = false;
         skeletonAnimation.AnimationName = "defense/high-cast";
         animator.SetTrigger("spray");
     }
 
     private void idle(){
-        enemy_Stats.speed = floatNumberMemory;
+        enemy_WolfAquatic.speed = floatNumberMemory;
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle/normal";
     }

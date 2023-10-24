@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1438011838454667991}
   - component: {fileID: 1138492592909823471}
+  - component: {fileID: 8017964389959747198}
   m_Layer: 0
   m_Name: SkillHitBox
-  m_TagString: EnemyAttack
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62,7 +63,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -78,6 +79,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.117444, y: 1.788784}
   m_EdgeRadius: 0
+--- !u!114 &8017964389959747198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4010892305520055725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf1fd93a85c13f48b354401413e40ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackDamage: 5
+  attackSpeed: 1
 --- !u!1 &4840279242057202371
 GameObject:
   m_ObjectHideFlags: 0
@@ -95,7 +110,6 @@ GameObject:
   - component: {fileID: 1087852497434483059}
   - component: {fileID: 7911886442955899941}
   - component: {fileID: 1339335767314010209}
-  - component: {fileID: 28097391906996709}
   m_Layer: 0
   m_Name: Spine GameObject (slime)
   m_TagString: Enemy
@@ -314,26 +328,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentHealth: 0
-  health: 1
+  health: 5
   attack: 2
   speed: 2
-  attackRange: 3
+  attackRange: 2
   attackRate: 1
-  healthSlider: {fileID: 0}
---- !u!114 &28097391906996709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4840279242057202371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c86a5b4178323b245b91ec8a15fa13bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  droppedItemPrefab: {fileID: 4283216745834586739, guid: 49af3c39654091946ad5039072548211, type: 3}
-  lootList:
-  - {fileID: 11400000, guid: 98c9ac648ba199240a85b4aa47ac4752, type: 2}
-  - {fileID: 11400000, guid: 9a5971f5328f34740b86472020e271f0, type: 2}

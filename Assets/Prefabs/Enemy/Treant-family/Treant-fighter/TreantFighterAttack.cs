@@ -9,8 +9,7 @@ public class TreantFighterAttack : MonoBehaviour
 
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
-    [SerializeField] private Enemy_Stats enemy_Stats;
-    [SerializeField] private Enemy_TreantFighter enemy_TreantFighter;
+    private Enemy_TreantFighter enemy_TreantFighter;
 
 
     private float floatNumberMemory;
@@ -20,7 +19,9 @@ public class TreantFighterAttack : MonoBehaviour
     {
         skeletonAnimation = GetComponent<SkeletonAnimation>();
         animator = GetComponent<Animator>();
-        floatNumberMemory = enemy_Stats.speed;
+        enemy_TreantFighter = GetComponent<Enemy_TreantFighter>();
+
+        floatNumberMemory = enemy_TreantFighter.speed;
     }
     public void Attack(){
         if (idling == true){
@@ -34,7 +35,7 @@ public class TreantFighterAttack : MonoBehaviour
     
     private void smash(){
         idling = false;
-        enemy_Stats.speed = 0f;
+        enemy_TreantFighter.speed = 0f;
         skeletonAnimation.loop = false;
         skeletonAnimation.AnimationName = "attack/melee/normal-attack";
         animator.ResetTrigger("diamond");
@@ -42,7 +43,7 @@ public class TreantFighterAttack : MonoBehaviour
     }
     private void diamond(){
         idling = false;
-        enemy_Stats.speed = 0f;
+        enemy_TreantFighter.speed = 0f;
         skeletonAnimation.loop = false;
         skeletonAnimation.AnimationName = "attack/ranged/cast-multi";
         animator.ResetTrigger("smash");
@@ -52,7 +53,7 @@ public class TreantFighterAttack : MonoBehaviour
 
 
     private void idle(){
-        enemy_Stats.speed = floatNumberMemory;
+        enemy_TreantFighter.speed = floatNumberMemory;
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle/normal";
         idling = true;

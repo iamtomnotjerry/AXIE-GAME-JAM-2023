@@ -5,15 +5,16 @@ using UnityEngine;
 public class swordAttack : MonoBehaviour
 {
     [SerializeField] private float SwordDamage;
-    [SerializeField] public float PlayerAttackDam;
     // Start is called before the first frame update
     void Start()
     {
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
@@ -21,7 +22,7 @@ public class swordAttack : MonoBehaviour
         {
             Debug.Log("Enemy attacked");
             Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
-            Enemy_Stats.TakeDamage(SwordDamage+PlayerAttackDam);
+            Enemy_Stats.TakeDamage(SwordDamage);
         }
     }
 }
