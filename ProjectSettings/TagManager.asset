@@ -11,6 +11,10 @@ TagManager:
   - Enemy
   - healthPotion
   - Inventory
+  - EnemyAttack
+  - HealthEnemyBar
+  - ExpBar
+  - LevelText
   layers:
   - Default
   - TransparentFX
@@ -20,7 +24,7 @@ TagManager:
   - UI
   - Player
   - PlayerProjecttile
-  - Inventory
+  - 
   - 
   - 
   - 

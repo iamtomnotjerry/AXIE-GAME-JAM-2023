@@ -3,13 +3,53 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Spine.Unity;
+using UnityEngine.Scripting.APIUpdating;
 
 public class Player : MonoBehaviour
 {
     // Serialized fields for inspector visibility
     [SerializeField] private GameObject hand;            // Reference to the hand GameObject
+
+    //Player health header
+    //
+    //
+    [Header("Player Health")]
+    [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
+    private Slider slider;// The health slider
     [SerializeField] private float currentHealth = 0f;  // Current health of the player
     [SerializeField] private float maxHealth = 100f;    // Maximum health of the player
+    
+    private void OnGUI()
+    {
+        float t = Time.deltaTime / 1f;
+        slider.value = Mathf.Lerp(slider.value, currentHealth, t); // Smoothly update the health slider value
+    }
+    public void UpdateHealth(float mod)
+    {
+        currentHealth += mod; // Update player's health
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth; // Ensure health doesn't exceed the maximum
+        }
+        else if (currentHealth <= 0)
+        {
+            currentHealth = 0f; // Player's health reached zero, perform respawn logic
+        }
+    }
+    private void TakeDamage(float damage)
+    {
+        damage = damage - defence;
+        currentHealth -= damage; // Apply damage to the player
+        Debug.Log(currentHealth);
+    }
+    public void ParticleDamage(float damage)
+    {
+        TakeDamage(damage);
+    }
+    //Player attack damage header
+    //
+    //
+    [Header("Player Attack Damge")]
     [SerializeField] private float attack = 10f;        // Attack power
     [SerializeField] private float speed = 10f;         // Movement speed
     [SerializeField] private float defence = 10f;       // Defense power
@@ -52,7 +92,10 @@ public class Player : MonoBehaviour
         {
             RotateHand(); // Rotate the hand towards the mouse cursor
         }
-
+        Move();
+    }
+    private void Move()
+    {
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
         float horizontalMove = horizontal * speed;
@@ -129,12 +172,20 @@ public class Player : MonoBehaviour
             item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
             enableRotateHand = true; // Re-enable hand rotation
         }
-            
     }
+    private void OnTriggerEnter2D(Collision2D other) {
+        if (other.gameObject.CompareTag("EnemyAttack"))
+        {
+            float dmgTaken = other.GetComponentInParent<Enemy_Stats>().attack;
+            TakeDamage(dmgTaken);
+        }
+    }
+
     private void RotateHand()
     {
         float angle = Utility.AngleTowardsMouse(hand.transform.position); // Calculate angle towards the mouse cursor
         angle -= 180f; // Adjust angle
         hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, angle)); // Apply the calculated rotation to the hand
     }
+
 }

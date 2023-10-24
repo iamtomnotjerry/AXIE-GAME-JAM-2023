@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 2205260609993247504}
   - component: {fileID: 6280795500673890595}
   - component: {fileID: 6853976658971336717}
+  - component: {fileID: -8381463013540841338}
+  - component: {fileID: 8417879711290378814}
   m_Layer: 6
   m_Name: 01-buba-beast
   m_TagString: Player
@@ -168,16 +170,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hand: {fileID: 732678915876897121}
-  currentHealth: 0
-  maxHealth: 100
-  attack: 10
-  speed: 10
-  defence: 10
-  rigidBody2D: {fileID: 6280795500673890595}
-  skeletonAnimation: {fileID: 4173196996620998195}
   healthSlider: {fileID: 0}
-  QIInvScript: {fileID: 0}
+  currentHealth: 0
+  maxHealth: 50
+  attack: 1.5
+  defence: 0.5
+  level: {fileID: 0}
+  ExpSlider: {fileID: 0}
+  currentExperience: 0
+  maxExperience: 100
+  currentLevel: 1
+  hand: {fileID: 732678915876897121}
 --- !u!50 &6280795500673890595
 Rigidbody2D:
   serializedVersion: 4
@@ -241,3 +244,32 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.044656754, y: 0.60550004}
   m_Radius: 0.7
+--- !u!114 &-8381463013540841338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1158663965403478466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95cc55de8bd0414298605e880f3b734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCamera: {fileID: 0}
+  inventory: {fileID: 0}
+--- !u!114 &8417879711290378814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1158663965403478466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5928250aaa560429cd4e2a223b5816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigidBody2D: {fileID: 6280795500673890595}
+  skeletonAnimation: {fileID: 4173196996620998195}
+  speed: 10

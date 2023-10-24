@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 5409198345134306697}
   - component: {fileID: 9192986518361913073}
   - component: {fileID: 7643661924757503731}
+  - component: {fileID: 1930513089845864698}
+  - component: {fileID: 5739512087402693417}
   m_Layer: 0
   m_Name: 02-olek-plant
   m_TagString: Player
@@ -168,16 +170,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hand: {fileID: 998079176975131879}
+  healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 200
-  attack: 10
-  speed: 10
-  defence: 10
-  rigidBody2D: {fileID: 7643661924757503731}
-  skeletonAnimation: {fileID: 9190488628094189332}
-  healthSlider: {fileID: 0}
-  QIInvScript: {fileID: 0}
+  attack: 0.5
+  defence: 1
+  level: {fileID: 0}
+  ExpSlider: {fileID: 0}
+  currentExperience: 0
+  maxExperience: 100
+  currentLevel: 1
+  hand: {fileID: 998079176975131879}
 --- !u!58 &9192986518361913073
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -241,3 +244,32 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1930513089845864698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367526902998037924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95cc55de8bd0414298605e880f3b734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCamera: {fileID: 0}
+  inventory: {fileID: 0}
+--- !u!114 &5739512087402693417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367526902998037924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5928250aaa560429cd4e2a223b5816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigidBody2D: {fileID: 7643661924757503731}
+  skeletonAnimation: {fileID: 9190488628094189332}
+  speed: 10

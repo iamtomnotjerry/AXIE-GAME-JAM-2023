@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4432561093635431628}
   - component: {fileID: 5685150292993254377}
   - component: {fileID: 6721190962583240137}
+  - component: {fileID: 7402560625131455412}
+  - component: {fileID: -3997368936369076437}
   m_Layer: 0
   m_Name: 06-momo-bird
   m_TagString: Player
@@ -200,16 +202,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hand: {fileID: 8535354025668293875}
+  healthSlider: {fileID: 0}
   currentHealth: 0
-  maxHealth: 100
-  attack: 10
-  speed: 10
-  defence: 10
+  maxHealth: 50
+  attack: 1
+  defence: 1
+  level: {fileID: 0}
+  ExpSlider: {fileID: 0}
+  currentExperience: 0
+  maxExperience: 100
+  currentLevel: 1
+  hand: {fileID: 8535354025668293875}
+--- !u!114 &7402560625131455412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634323167909755178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95cc55de8bd0414298605e880f3b734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCamera: {fileID: 0}
+  inventory: {fileID: 0}
+--- !u!114 &-3997368936369076437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634323167909755178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5928250aaa560429cd4e2a223b5816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   rigidBody2D: {fileID: 5685150292993254377}
   skeletonAnimation: {fileID: 6331440220429267325}
-  healthSlider: {fileID: 0}
-  QIInvScript: {fileID: 0}
+  speed: 10
 --- !u!1 &8535354025668293875
 GameObject:
   m_ObjectHideFlags: 0
