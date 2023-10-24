@@ -4,15 +4,25 @@ using UnityEngine;
 
 public class InventoryScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    private static InventoryScript instance;
+    public static InventoryScript MyInstance
     {
-        
+        get
+        {
+            if (instance == null)
+            {
+                instance = FindFirstObjectByType<InventoryScript>();
+            }
+            return instance;
+        }
     }
-
-    // Update is called once per frame
-    void Update()
+    //for debugging
+    [SerializeField] private Item[] items;
+    private void Awake()
     {
-        
+        //create, init, use bag for debugging
+        Bag bag = (Bag)Instantiate(items[0]);
+        bag.Initialize(30);
+        bag.Use();
     }
 }

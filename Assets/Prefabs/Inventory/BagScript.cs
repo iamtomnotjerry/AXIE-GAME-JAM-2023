@@ -4,15 +4,23 @@ using UnityEngine;
 
 public class BagScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private GameObject slotPrefab;
+    private CanvasGroup canvasGroup;
+    private void Awake()
     {
-        
+        canvasGroup = GetComponent<CanvasGroup>();
+        Debug.Log("Tried to get canvasGroup");
     }
-
-    // Update is called once per frame
-    void Update()
+    public void AddSlots(int slotCount)
     {
-        
+        for (int i = 0; i < slotCount; i++)
+        {
+            Instantiate(slotPrefab, transform);
+        }
+    }
+    public void OpenClose()
+    {
+        canvasGroup.alpha = canvasGroup.alpha > 0 ? 0 : 1;
+        canvasGroup.blocksRaycasts = canvasGroup.blocksRaycasts == true ? false : true;
     }
 }

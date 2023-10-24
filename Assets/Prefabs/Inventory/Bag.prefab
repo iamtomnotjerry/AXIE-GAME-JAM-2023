@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 5946731132222754605}
   - component: {fileID: 4157375143891666834}
   - component: {fileID: 4836292543337518232}
+  - component: {fileID: -6435030743534054650}
+  - component: {fileID: 1450665156446471796}
   m_Layer: 5
   m_Name: Bag
   m_TagString: Untagged
@@ -100,3 +102,28 @@ MonoBehaviour:
   m_Spacing: {x: 22.7, y: 17.5}
   m_Constraint: 1
   m_ConstraintCount: 6
+--- !u!114 &-6435030743534054650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1912550377841052370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24d4ba987fb38184c90c4ebb78e23ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotPrefab: {fileID: 5580247120783806569, guid: 3073f127a1130ee47923017f6bd7d98a, type: 3}
+--- !u!225 &1450665156446471796
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1912550377841052370}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
