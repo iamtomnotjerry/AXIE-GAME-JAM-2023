@@ -13,7 +13,7 @@ public class Enemy_Stats : MonoBehaviour
     [SerializeField] public float attackRate = 1f;
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
     private float expAmount = 20;
-
+    private int enemyKilled;
 
     void Start()
     {
@@ -27,10 +27,15 @@ public class Enemy_Stats : MonoBehaviour
     public void TakeDamage(float dmg)
     {
         currentHealth -= dmg;
-        Debug.Log("Enemy Health: " + currentHealth);
         if (currentHealth <= 0)
         {
             Destroy(gameObject);
+            GM gm = GameObject.FindWithTag("GameController").GetComponent<GM>();
+            if (gm != null)
+            {
+                gm.enemyKilled++; // Update the count of enemies killed in the GM script
+                Debug.Log("Enemies Killed: " + gm.enemyKilled);
+            }
             GetComponent<LootBag>().InstantiateLoot(transform.position);
             ExperienceManager.Instance.AddExperience(expAmount);
         }
