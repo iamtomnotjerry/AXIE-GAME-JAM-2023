@@ -201,15 +201,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hand: {fileID: 8535354025668293875}
-  currentHealth: 0
-  maxHealth: 100
-  attack: 10
-  speed: 10
-  defence: 10
   rigidBody2D: {fileID: 5685150292993254377}
   skeletonAnimation: {fileID: 6331440220429267325}
+  speed: 15
   healthSlider: {fileID: 0}
+  currentHealth: 0
+  maxHealth: 50
+  attack: 1
+  defence: 1
+  currentExperience: 0
+  maxExperience: 100
+  currentLevel: 1
+  hand: {fileID: 8535354025668293875}
 --- !u!114 &7402560625131455412
 MonoBehaviour:
   m_ObjectHideFlags: 0
