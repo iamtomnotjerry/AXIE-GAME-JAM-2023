@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Squid_0: -2558403878011392674
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
