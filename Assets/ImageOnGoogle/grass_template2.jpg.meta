@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      grass_template2_0: -3696388778397991212
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
