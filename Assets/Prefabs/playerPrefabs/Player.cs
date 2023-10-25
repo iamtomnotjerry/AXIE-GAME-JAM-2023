@@ -138,7 +138,25 @@ public class Player : MonoBehaviour
             float dmgTaken = other.GetComponentInParent<Enemy_Stats>().attack;
             TakeDamage(dmgTaken);
         }
+        if (other.gameObject.CompareTag("BossAttack"))
+        {
+            Debug.Log("taken dmg from boss");
+            float BossDmg = GameObject.FindGameObjectWithTag("Boss").GetComponent<Player>().attack;
+            float dmgTaken = other.gameObject.GetComponent<swordAttack>().SwordDamage + BossDmg;
+            TakeDamage(dmgTaken);   
+        }
     }
     
 
 }
+//     private void OnTriggerEnter2D(Collider2D other)
+//     {
+//         if (other.gameObject.CompareTag("BossAttack"))
+//         {
+//             Debug.Log("taken dmg from boss");
+//             float BossDmg = GameObject.FindGameObjectWithTag("Boss").GetComponent<Player>().attack;
+//             float dmgTaken = other.gameObject.GetComponent<swordAttack>().SwordDamage + BossDmg;
+//             TakeDamage(dmgTaken);   
+//         }
+//     }
+// }

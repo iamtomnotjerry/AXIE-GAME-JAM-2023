@@ -19,6 +19,7 @@ TagManager:
   - SlotInventory
   - Gem
   - Apple
+  - BossAttack
   layers:
   - Default
   - TransparentFX

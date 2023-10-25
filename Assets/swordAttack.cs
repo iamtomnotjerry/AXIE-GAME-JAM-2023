@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class swordAttack : MonoBehaviour
 {
-    [SerializeField] private float SwordDamage;
+    [SerializeField] public float SwordDamage;
     [SerializeField] public float PlayerAttackDam;
     // Start is called before the first frame update
     void Start()
@@ -23,11 +23,11 @@ public class swordAttack : MonoBehaviour
             Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
             Enemy_Stats.TakeDamage(SwordDamage+PlayerAttackDam);
         }
-        if (other.gameObject.tag == "Boss")
+        else if (other.gameObject.tag == "Boss")
         {
             Debug.Log("Boss attacked");
             other.gameObject.GetComponent<Player>().TakeDamage(SwordDamage+PlayerAttackDam);
         }
-        
+        }
     }
-}
+
