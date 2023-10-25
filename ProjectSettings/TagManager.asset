@@ -15,11 +15,10 @@ TagManager:
   - LevelText
   - BossHealthBar
   - Boss
-  - Inventory
-  - SlotInventory
+  - BossAttack
   - Gem
   - Apple
-  - BossAttack
+  - SlotInventory
   layers:
   - Default
   - TransparentFX
