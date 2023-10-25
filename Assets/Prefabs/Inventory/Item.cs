@@ -21,7 +21,7 @@ public abstract class Item : ScriptableObject
             return stackSize;
         }
     }
-    protected SlotScript Slot
+    public SlotScript MySlot
     {
         get
         {
@@ -30,6 +30,15 @@ public abstract class Item : ScriptableObject
         set
         {
             slot = value;
+        }
+    }
+
+    //Call this to remove an item after use
+    public void Remove()
+    {
+        if (MySlot != null)
+        {
+            MySlot.RemoveItem(this);
         }
     }
 }
