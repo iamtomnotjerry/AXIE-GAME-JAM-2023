@@ -690,6 +690,7 @@ GameObject:
   - component: {fileID: 7643661924757503731}
   - component: {fileID: 5739512087402693417}
   - component: {fileID: -2894780059138128720}
+  - component: {fileID: 7642590927470866145}
   m_Layer: 0
   m_Name: 02-olek-plant
   m_TagString: Player
@@ -813,6 +814,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slotScript: {fileID: 0}
+  inventoryScript: {fileID: 0}
+  bagScript: {fileID: 0}
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 200
@@ -915,6 +919,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
   hand: {fileID: 998079176975131879}
+--- !u!114 &7642590927470866145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367526902998037924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97ea104f82c59ca4f9539a6e23226880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventoryScript: {fileID: 0}
+  bagScript: {fileID: 0}
+  slotScript: {fileID: 0}
+  appleCount: 0
+  gemCount: 0
 --- !u!1 &8903633162308405028
 GameObject:
   m_ObjectHideFlags: 0

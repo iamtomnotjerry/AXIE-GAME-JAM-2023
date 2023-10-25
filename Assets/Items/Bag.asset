@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbb75f16d48337a4da1a5aa74edf66de, type: 3}
   m_Name: Bag
   m_EditorClassIdentifier: 
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e6bd9038895bb4d6d80ac65fb8b7e5d6, type: 3}
   stackSize: 0
   bagPrefab: {fileID: 8147351569245588253, guid: 94dfb19498b704349b39fd2a03717f1d, type: 3}
