@@ -21,11 +21,25 @@ public class PlayerCollector : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Apple"))
         {
-            Destroy(other.gameObject, 0.2f);
+            Destroy(other.gameObject);
             appleCount++;
 
             Apple apple = (Apple)Instantiate(inventoryScript.items[1]);
             bagScript.AddItem(apple);
         }
+
+        // Gem 
+        if (other.gameObject.CompareTag("Gem"))
+        {
+            Destroy(other.gameObject);
+            gemCount++;
+            Debug.Log("Gem count is " + gemCount);
+
+            Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
+            bag.Initialize(30);
+            bagScript.AddItem(bag);
+            Debug.Log("Added Apple");
+        }
     }
+    
 }
