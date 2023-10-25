@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 6853976658971336717}
   - component: {fileID: 8417879711290378814}
   - component: {fileID: -6899857358225648782}
+  - component: {fileID: 1997545471186595668}
   m_Layer: 6
   m_Name: 01-buba-beast
   m_TagString: Player
@@ -246,6 +247,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slotScript: {fileID: 0}
+  inventoryScript: {fileID: 0}
+  bagScript: {fileID: 0}
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 50
@@ -348,6 +352,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
   hand: {fileID: 732678915876897121}
+--- !u!114 &1997545471186595668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1158663965403478466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97ea104f82c59ca4f9539a6e23226880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventoryScript: {fileID: 0}
+  bagScript: {fileID: 0}
+  slotScript: {fileID: 0}
+  appleCount: 0
+  gemCount: 0
 --- !u!1 &1663117874985074212
 GameObject:
   m_ObjectHideFlags: 0

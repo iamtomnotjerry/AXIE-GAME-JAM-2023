@@ -7,7 +7,7 @@ public abstract class Item : ScriptableObject
     [SerializeField] private Sprite icon;
     [SerializeField] private int stackSize = 0;
     private SlotScript slot;
-    public Sprite Icon
+    public Sprite MyIcon
     {
         get
         {

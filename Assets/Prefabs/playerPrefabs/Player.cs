@@ -8,7 +8,6 @@ using TMPro;
 
 public class Player : MonoBehaviour
 {
-    
     [Header("Player Health")]
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
     private Slider slider;// The health slider
@@ -132,12 +131,6 @@ public class Player : MonoBehaviour
             Debug.LogError("HealthSlider object not found with the 'HealthBar' tag.");
         }
     }
-
-    private void Update()
-    {
-    }
-    
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("EnemyAttack"))
@@ -153,6 +146,8 @@ public class Player : MonoBehaviour
             TakeDamage(dmgTaken);   
         }
     }
+    
+
 }
 //     private void OnTriggerEnter2D(Collider2D other)
 //     {
