@@ -263,6 +263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   items:
   - {fileID: 11400000, guid: 41340b52abc61a541850581f5c6d1860, type: 2}
+  - {fileID: 11400000, guid: 77f1ed5cbbb40114482144aa16553887, type: 2}
 --- !u!222 &132686603
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1102,6 +1103,7 @@ GameObject:
   - component: {fileID: 1650053666}
   - component: {fileID: 1650053665}
   - component: {fileID: 1650053667}
+  - component: {fileID: 1650053668}
   m_Layer: 0
   m_Name: GM
   m_TagString: GameController
@@ -1151,6 +1153,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InventoryObj: {fileID: 132686599}
+--- !u!114 &1650053668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650053664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9b955c91ad1054c8b72ff9adc767c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1743972631
 GameObject:
   m_ObjectHideFlags: 0

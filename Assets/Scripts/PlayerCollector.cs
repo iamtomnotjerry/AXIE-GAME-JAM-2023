@@ -23,12 +23,9 @@ public class PlayerCollector : MonoBehaviour
         {
             Destroy(other.gameObject, 0.2f);
             appleCount++;
-            Debug.Log("Apple count is " + appleCount);
 
-            Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
-            bag.Initialize(30);
-            bagScript.AddItem(bag);
-            Debug.Log("Added Apple");
+            Apple apple = (Apple)Instantiate(inventoryScript.items[1]);
+            bagScript.AddItem(apple);
         }
     }
 }

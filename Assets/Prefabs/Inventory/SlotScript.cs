@@ -49,6 +49,7 @@ public class SlotScript : MonoBehaviour, IPointerClickHandler, IClickable
     }
     public bool AddItem(Item item)
     {
+        Debug.Log("added " + item);
         items.Push(item);
         icon.sprite = item.MyIcon;
         icon.color = Color.white;
@@ -69,6 +70,7 @@ public class SlotScript : MonoBehaviour, IPointerClickHandler, IClickable
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
+            if (MyItem == null) { Debug.LogError("MyItem returns null"); }
             UseItem();
         }
     }
