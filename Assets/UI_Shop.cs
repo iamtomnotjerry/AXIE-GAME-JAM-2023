@@ -4,15 +4,9 @@ using UnityEngine;
 
 public class UI_Shop : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // private Transform container;
+    // private Transform shopItemTemplate;
+    // private void Awake() {
+    //     container = transform.Find("container");
+    // }
 }
