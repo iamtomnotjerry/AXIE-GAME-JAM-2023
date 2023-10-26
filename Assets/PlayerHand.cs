@@ -35,7 +35,7 @@ public class PlayerHand : MonoBehaviour
             RotateHand(); // Rotate the hand towards the mouse cursor
         }
     }
-    private void OnCollisionEnter2D(Collision2D item)
+    private void OnTriggerEnter2D(Collider2D item)
     {
         if (item.gameObject.CompareTag("itemBow"))
         {

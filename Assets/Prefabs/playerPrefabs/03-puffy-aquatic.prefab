@@ -144,7 +144,9 @@ MonoBehaviour:
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 150
-  attack: 0.5
+  attackRate: 2
+  cooldown: 0
+  attack: 5
   defence: 1
   level: {fileID: 0}
   ExpSlider: {fileID: 0}
@@ -257,7 +259,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventoryScript: {fileID: 0}
   bagScript: {fileID: 0}
-  slotScript: {fileID: 0}
   appleCount: 0
   gemCount: 0
 --- !u!1 &794723044423696518
