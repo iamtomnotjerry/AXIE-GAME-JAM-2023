@@ -8,21 +8,6 @@ using TMPro;
 
 public class Player : MonoBehaviour
 {
-    //Singleton
-    private static Player instance;
-    public static Player MyInstance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<Player>();
-            }
-            return instance;
-        }
-    }
-
-
     [Header("Player Health")]
     [SerializeField] private GameObject healthSlider;    // Reference to the health slider GameObject
     private Slider slider;// The health slider

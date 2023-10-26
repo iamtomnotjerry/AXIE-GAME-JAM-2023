@@ -34,7 +34,7 @@ public class Enemy_Stats : MonoBehaviour
             if (gm != null)
             {
                 gm.enemyKilled++; // Update the count of enemies killed in the GM script
-                Debug.Log("Enemies Killed: " + gm.enemyKilled);
+                // Debug.Log("Enemies Killed: " + gm.enemyKilled);
             }
             GetComponent<LootBag>().InstantiateLoot(transform.position);
             ExperienceManager.Instance.AddExperience(expAmount);
