@@ -25,6 +25,7 @@ public class Bag : Item, IUsable
 
     public void Use()
     {
+        Remove();
         MyBagScript = Instantiate(bagPrefab, InventoryScript.MyInstance.transform).GetComponent<BagScript>();
         MyBagScript.AddSlots(slots);
     }
