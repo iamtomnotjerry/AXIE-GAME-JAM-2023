@@ -6,7 +6,6 @@ public class PlayerCollector : MonoBehaviour
 {
     [SerializeField] private InventoryScript inventoryScript;
     [SerializeField] private BagScript bagScript;
-    [SerializeField] private SlotScript slotScript;
 
     public int appleCount = 0;
     public int gemCount = 0;
@@ -15,7 +14,6 @@ public class PlayerCollector : MonoBehaviour
     {
         inventoryScript = FindFirstObjectByType<InventoryScript>();
         bagScript = FindFirstObjectByType<BagScript>();
-        slotScript = FindFirstObjectByType<SlotScript>();
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -23,12 +21,9 @@ public class PlayerCollector : MonoBehaviour
         {
             Destroy(other.gameObject);
             appleCount++;
-            Debug.Log("Apple count is " + appleCount);
 
-            Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
-            bag.Initialize(30);
-            bagScript.AddItem(bag);
-            Debug.Log("Added Apple");
+            Apple apple = (Apple)Instantiate(inventoryScript.items[1]);
+            bagScript.AddItem(apple);
         }
 
         // Gem 
@@ -38,10 +33,10 @@ public class PlayerCollector : MonoBehaviour
             gemCount++;
             Debug.Log("Gem count is " + gemCount);
 
-            Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
-            bag.Initialize(30);
-            bagScript.AddItem(bag);
-            Debug.Log("Added Apple");
+            //Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
+            //bag.Initialize(30);
+            //bagScript.AddItem(bag);
+            //Debug.Log("Added Apple");
         }
     }
     

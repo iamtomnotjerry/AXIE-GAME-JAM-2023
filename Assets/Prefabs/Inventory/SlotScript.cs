@@ -70,12 +70,11 @@ public class SlotScript : MonoBehaviour, IPointerClickHandler, IClickable
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (MyItem == null) { Debug.LogError("MyItem returns null"); }
             UseItem();
         }
     }
     
-    public void UseItem()
+    private void UseItem()
     {
         if (MyItem is IUsable)
         {
