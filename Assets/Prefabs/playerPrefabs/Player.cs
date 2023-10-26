@@ -28,6 +28,8 @@ public class Player : MonoBehaviour
     private Slider slider;// The health slider
     [SerializeField] public float currentHealth = 0f;  // Current health of the player
     [SerializeField] public float maxHealth = 100f;    // Maximum health of the player
+    public float attackRate = 2f;
+    public float cooldown = 0;  
     private void OnGUI()
     {
         if (gameObject.tag != "Player") return;
@@ -98,7 +100,7 @@ public class Player : MonoBehaviour
     private void levelUp()
     {
         maxHealth += 10;
-        currentHealth = maxHealth;
+        currentHealth += maxHealth*0.25f;
         currentLevel++;
         currentExperience = 0;
         maxExperience = CalculateMaxExperience(currentLevel + 1);

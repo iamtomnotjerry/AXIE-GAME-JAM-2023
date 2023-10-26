@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Arrow : MonoBehaviour
 {
-    [HideInInspector] public float ArrowVelocity;
+    [HideInInspector] public float ArrowVelocity = 100f;
     [SerializeField] private Rigidbody2D rb;
 
     [HideInInspector] public float ArrowDamage;
@@ -16,7 +16,7 @@ public class Arrow : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.velocity = transform.up * ArrowVelocity;
+        rb.velocity = transform.up * 75f;
     }
 
     private void OnCollisionEnter2D(Collision2D other)
