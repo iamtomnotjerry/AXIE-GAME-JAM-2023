@@ -40,7 +40,7 @@ public class Enemy_WolfAquatic : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = (Math.Abs(transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.5) && (Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange*8);
+        playerApproached = (Math.Abs(transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.5) && (Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange*18);
         Enemy_movement();
         Enemy_attack_cooldown();            
         if (attackReady) {
