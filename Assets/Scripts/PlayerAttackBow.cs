@@ -69,7 +69,7 @@ public class PlayerAttackBow : MonoBehaviour
 
         float ArrowSpeed = BowCharge + BowPower;
         float ArrowDamage = BowCharge * BowPower;
-        Debug.Log(BowCharge);
+        //Debug.Log(BowCharge);
         float angle = Utility.AngleTowardsMouse(Bow.position); // Make sure this function exists
         Quaternion rot = Quaternion.Euler(new Vector3(0f, 0f, angle - 90f));
         GameObject arrowObject = Instantiate(ArrowPrefab, Bow.position, rot);
