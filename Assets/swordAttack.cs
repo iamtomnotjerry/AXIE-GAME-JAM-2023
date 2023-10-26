@@ -23,7 +23,7 @@ public class swordAttack : MonoBehaviour
     {
         if (other.gameObject.tag == "Enemy")
         {
-            Debug.Log("Enemy attacked");
+            //Debug.Log("Enemy attacked");
             Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
             Enemy_Stats.TakeDamage(SwordDamage+PlayerAttackDam);
             SwordCoolingDown();

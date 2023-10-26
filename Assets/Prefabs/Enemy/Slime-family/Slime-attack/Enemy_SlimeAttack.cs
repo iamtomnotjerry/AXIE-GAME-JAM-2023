@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Spine.Unity;
@@ -40,8 +41,7 @@ public class Enemy_SlimeAttack : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = Vector2.Distance(transform.position, player.transform.position) <= enemy_Stats.attackRange;
-        Enemy_movement();
+        playerApproached = Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange && Math.Abs(transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.2;        Enemy_movement();
         Enemy_attack();
     }
 
