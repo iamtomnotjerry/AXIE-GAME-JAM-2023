@@ -20,6 +20,7 @@ TagManager:
   - Gem
   - Apple
   - BossAttack
+  - ShopArea
   layers:
   - Default
   - TransparentFX
