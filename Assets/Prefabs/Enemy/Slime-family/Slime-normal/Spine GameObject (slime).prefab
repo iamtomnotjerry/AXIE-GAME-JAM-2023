@@ -301,7 +301,6 @@ MonoBehaviour:
   SkeletonAnimation: {fileID: 0}
   enemyAttack: {fileID: -7305176617596685337}
   player: {fileID: 0}
-  hpslide: {fileID: 0}
 --- !u!114 &1339335767314010209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,8 +316,8 @@ MonoBehaviour:
   currentHealth: 0
   health: 500
   attack: 20
-  speed: 3
-  attackRange: 6
+  speed: 4
+  attackRange: 3
   attackRate: 1
 --- !u!114 &28097391906996709
 MonoBehaviour:
