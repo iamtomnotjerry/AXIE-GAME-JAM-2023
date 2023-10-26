@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6697277564200169256}
   - component: {fileID: 6776805836156898088}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: HealthBar
   m_TagString: HealthBar
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 603191987323423036}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 6132219020356799396}
   - component: {fileID: 2960770718214896754}
   - component: {fileID: 948340294077238163}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 555612678174179529}
   - component: {fileID: 967269806879581083}
   - component: {fileID: 1256453531106302968}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LevelText
   m_TagString: LevelText
   m_Icon: {fileID: 0}
@@ -369,7 +369,7 @@ GameObject:
   - component: {fileID: 6349483967311267695}
   - component: {fileID: 7117487139733962224}
   - component: {fileID: 5069390754241684627}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -443,7 +443,7 @@ GameObject:
   m_Component:
   - component: {fileID: 115151606238879346}
   - component: {fileID: 3997500311499791695}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: ExpBar
   m_TagString: ExpBar
   m_Icon: {fileID: 0}
@@ -534,7 +534,7 @@ GameObject:
   - component: {fileID: 1143229627371860253}
   - component: {fileID: 6298912603387799989}
   - component: {fileID: 2854648433917516055}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -609,7 +609,7 @@ GameObject:
   - component: {fileID: 1181618651909201544}
   - component: {fileID: 6209594986413445810}
   - component: {fileID: 4286708972829333664}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -691,7 +691,7 @@ GameObject:
   - component: {fileID: 5739512087402693417}
   - component: {fileID: -2894780059138128720}
   - component: {fileID: 7642590927470866145}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 02-olek-plant
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -814,9 +814,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotScript: {fileID: 0}
-  inventoryScript: {fileID: 0}
-  bagScript: {fileID: 0}
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 200
@@ -947,7 +944,7 @@ GameObject:
   - component: {fileID: 5649509329841620984}
   - component: {fileID: 7162256441681405926}
   - component: {fileID: 2489297351137778094}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1022,7 +1019,7 @@ GameObject:
   - component: {fileID: 7779555544985067658}
   - component: {fileID: 6439427875370287748}
   - component: {fileID: 2548060364729480887}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}

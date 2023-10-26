@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2535899073559216627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 5115697219201658667}
   - component: {fileID: -5731953099641140115}
   - component: {fileID: -6266343861169416595}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: 05-machito-reptile
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -172,9 +172,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotScript: {fileID: 0}
-  inventoryScript: {fileID: 0}
-  bagScript: {fileID: 0}
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 100
@@ -305,7 +302,7 @@ GameObject:
   - component: {fileID: 7171255875789848433}
   - component: {fileID: 7307377630083675227}
   - component: {fileID: 4670666955496291525}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -381,7 +378,7 @@ GameObject:
   - component: {fileID: 7407670608384580071}
   - component: {fileID: 1068976193949532671}
   - component: {fileID: 4998540318071524034}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -483,7 +480,7 @@ GameObject:
   - component: {fileID: 5504747026444542940}
   - component: {fileID: 913646619340360703}
   - component: {fileID: 2222581375127593592}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -557,7 +554,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8785475356645333935}
   - component: {fileID: 8892522412139503178}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: HealthBar
   m_TagString: HealthBar
   m_Icon: {fileID: 0}
@@ -648,7 +645,7 @@ GameObject:
   - component: {fileID: 5388826862360722617}
   - component: {fileID: 7556871129085164973}
   - component: {fileID: 8316147547353787586}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LevelText
   m_TagString: LevelText
   m_Icon: {fileID: 0}
@@ -781,7 +778,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3891887174967478337}
   - component: {fileID: 69601075381016937}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: ExpBar
   m_TagString: ExpBar
   m_Icon: {fileID: 0}
@@ -872,7 +869,7 @@ GameObject:
   - component: {fileID: 363585034473467963}
   - component: {fileID: 1394636226781755022}
   - component: {fileID: 59107404792112214}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -947,7 +944,7 @@ GameObject:
   - component: {fileID: 519479777030023864}
   - component: {fileID: 8244776959936806112}
   - component: {fileID: 8522290514189073419}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1022,7 +1019,7 @@ GameObject:
   - component: {fileID: 2790544861126654716}
   - component: {fileID: 3442206080394516937}
   - component: {fileID: 4564474225568493842}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}

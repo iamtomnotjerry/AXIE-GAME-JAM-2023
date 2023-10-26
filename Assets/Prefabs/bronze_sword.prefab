@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1705784400547467860}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.7801029, w: 0.6256513}
+  m_LocalRotation: {x: 0, y: 0, z: -0.72537434, w: 0.6883546}
   m_LocalPosition: {x: -17.93723, y: -4.6534357, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -102.54}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -93}
 --- !u!212 &8109598353253065355
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -134,15 +134,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.2946567, y: -0.6080444}
+  m_Offset: {x: 0.20153964, y: -0.20067477}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 4.48, y: 4.48}
     newSize: {x: 5.12, y: 5.12}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2733067, y: 2.7032304}
+  m_Size: {x: 1.0870725, y: 4.1431646}
   m_EdgeRadius: 0
