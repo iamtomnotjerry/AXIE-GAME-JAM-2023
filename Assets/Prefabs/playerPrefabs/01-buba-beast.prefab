@@ -253,7 +253,7 @@ MonoBehaviour:
   attackRate: 2
   cooldown: 0
   attack: 15
-  defence: 0.5
+  defence: 5
   level: {fileID: 0}
   ExpSlider: {fileID: 0}
   currentExperience: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidBody2D: {fileID: 6280795500673890595}
   skeletonAnimation: {fileID: 4173196996620998195}
-  speed: 10
+  speed: 15
 --- !u!114 &-6899857358225648782
 MonoBehaviour:
   m_ObjectHideFlags: 0

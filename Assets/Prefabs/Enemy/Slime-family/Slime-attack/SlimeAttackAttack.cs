@@ -8,9 +8,6 @@ public class SlimeAttackAttack : MonoBehaviour
 {
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
-
-
-    // Start is called before the first frame update
     private void Start()
     {
         skeletonAnimation = GetComponent<SkeletonAnimation>();
@@ -18,7 +15,7 @@ public class SlimeAttackAttack : MonoBehaviour
     }
     public void Attack(){
         pluck();
-        }
+    }
     private void pluck(){
         skeletonAnimation.loop = false;
         animator.SetTrigger("pluck");

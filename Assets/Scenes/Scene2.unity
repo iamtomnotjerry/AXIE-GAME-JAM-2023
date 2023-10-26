@@ -1453,8 +1453,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs: {fileID: 5664010805456119570, guid: 5365113df72460d43a4adad66d833b7e, type: 3}
-  spawnRate: 4
-  timer: 0
   numberSpawn: 2
 --- !u!4 &335119804
 Transform:
@@ -2910,8 +2908,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs: {fileID: 6051909816849555069, guid: 20cc7fab839d5554fabe4649f2282882, type: 3}
-  spawnRate: 4
-  timer: 0
   numberSpawn: 2
 --- !u!4 &851255332
 Transform:
@@ -2944,7 +2940,7 @@ GameObject:
   m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &918257725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2958,9 +2954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs: {fileID: 4840279242057202371, guid: b762dd17da043fe42b61c66578dbf6e9, type: 3}
-  spawnRate: 4
-  timer: 0
-  numberSpawn: 2
+  numberSpawn: 1
 --- !u!4 &918257726
 Transform:
   m_ObjectHideFlags: 0
@@ -2970,7 +2964,7 @@ Transform:
   m_GameObject: {fileID: 918257724}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.2, y: 0.1, z: -0.063034035}
+  m_LocalPosition: {x: 9.6, y: -0.4, z: -0.063034035}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3457,8 +3451,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs: {fileID: 8173436388662482369, guid: e64af25ac23bc664490a8f517ec9a1bf, type: 3}
-  spawnRate: 4
-  timer: 0
   numberSpawn: 2
 --- !u!4 &1289358915
 Transform:
@@ -4040,9 +4032,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs: {fileID: 8368815365131534832, guid: aaece6e422a6b4043a68edd6c313a2e2, type: 3}
-  spawnRate: 4
-  timer: 0
-  numberSpawn: 2
+  numberSpawn: 1
 --- !u!4 &1477441552
 Transform:
   m_ObjectHideFlags: 0
@@ -6088,14 +6078,6 @@ PrefabInstance:
     - target: {fileID: 1678924384273166731, guid: 0bc467b9636c07d49b5a4cdcd15ca5cf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 5817798158542012588, guid: 0bc467b9636c07d49b5a4cdcd15ca5cf, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8095898696403546245, guid: 0bc467b9636c07d49b5a4cdcd15ca5cf, type: 3}
-      propertyPath: SwordDamage
-      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

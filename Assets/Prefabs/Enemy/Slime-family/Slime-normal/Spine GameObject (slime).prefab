@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1438011838454667991}
   - component: {fileID: 1138492592909823471}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SkillHitBox
   m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.059158802, y: 0.88080895}
+  m_Offset: {x: -0.017186105, y: 0.5939947}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.117444, y: 1.788784}
+  m_Size: {x: 1.7, y: 1.6}
   m_EdgeRadius: 0
 --- !u!1 &4840279242057202371
 GameObject:
@@ -315,12 +315,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  health: 10
-  attack: 2
-  speed: 2
+  health: 500
+  attack: 20
+  speed: 3
   attackRange: 6
   attackRate: 1
-  healthSlider: {fileID: 0}
 --- !u!114 &28097391906996709
 MonoBehaviour:
   m_ObjectHideFlags: 0

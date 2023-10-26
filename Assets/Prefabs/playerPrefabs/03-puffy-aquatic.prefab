@@ -147,7 +147,7 @@ MonoBehaviour:
   attackRate: 2
   cooldown: 0
   attack: 5
-  defence: 1
+  defence: 10
   level: {fileID: 0}
   ExpSlider: {fileID: 0}
   currentExperience: 0
