@@ -5,29 +5,29 @@ using UnityEngine;
 public class GM : MonoBehaviour
 {
     public GameObject bossPrefab; // The prefab of your boss character
-    private bool bossSpawned;
+    private bool bossSpawned = false;
     public int enemyKilled = 0;
     // Start is called before the first frame update
     void Start()
     {
-        bossSpawned = false;
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        // bossPrefab = GameObject.FindWithTag("Player");
+        bossPrefab = GameObject.FindWithTag("Player");
         if (enemyKilled >= 18 && !bossSpawned)
         {
-
+            if (bossPrefab != null)
+            {
                 spawnBoss();
                 bossSpawned = true; // Set
-            
+            }
         }
     }
     GameObject spawnBoss()
     {
-        bossPrefab = GameObject.FindWithTag("Player");
         Vector3 bossSpawnPosition = transform.position; // Use the GM's position
         GameObject newBoss = Instantiate(bossPrefab, bossSpawnPosition, Quaternion.identity);
         PlayerMovement PlayerMovement = newBoss.GetComponent<PlayerMovement>();

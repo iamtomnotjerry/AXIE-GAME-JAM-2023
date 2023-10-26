@@ -7,10 +7,10 @@ public class SelfDelete : MonoBehaviour
 {
     [SerializeField] private GameObject parent;
     // Start is called before the first frame update
-    public void delete(){
+    private void delete(){
         Destroy(gameObject);
     }
-    public void deleteParent(){
+    private void deleteParent(){
         Destroy(parent.gameObject);
     }
 }
