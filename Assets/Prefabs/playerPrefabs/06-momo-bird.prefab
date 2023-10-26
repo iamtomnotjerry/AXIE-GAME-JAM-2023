@@ -387,8 +387,10 @@ MonoBehaviour:
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 50
-  attack: 1
-  defence: 1
+  attackRate: 2
+  cooldown: 0
+  attack: 10
+  defence: 10
   level: {fileID: 0}
   ExpSlider: {fileID: 0}
   currentExperience: 0
@@ -408,7 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidBody2D: {fileID: 5685150292993254377}
   skeletonAnimation: {fileID: 6331440220429267325}
-  speed: 10
+  speed: 15
 --- !u!114 &-1381039130653347328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437,7 +439,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventoryScript: {fileID: 0}
   bagScript: {fileID: 0}
-  slotScript: {fileID: 0}
   appleCount: 0
   gemCount: 0
 --- !u!1 &1638104757897902340

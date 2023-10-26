@@ -144,5 +144,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb54f727feae1b244b42e84b2e746dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SwordDamage: 0
+  SwordDamage: 40
   PlayerAttackDam: 0

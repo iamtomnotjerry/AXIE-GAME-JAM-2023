@@ -9,19 +9,12 @@ using UnityEngine.Video;
 
 public class Enemy_SlimeNormal : MonoBehaviour
 {
-    // //Belows are for the Enemy itself
-    // [SerializeField] private float health = 5f;
-    // [SerializeField] private float attack = 2f;
-    // [SerializeField] private float speed = 2f;
-    // [SerializeField] private float attackRange = 1f;
-    // [SerializeField] private float attackRate = 1f;
     private Enemy_Stats enemy_Stats;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeNormalAttack enemyAttack;
 
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
-    [SerializeField] private Slider hpslide;
 
     //Hidden variables, not to show
     private bool isFlipped = false;

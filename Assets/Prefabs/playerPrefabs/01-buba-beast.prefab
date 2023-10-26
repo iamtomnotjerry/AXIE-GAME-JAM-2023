@@ -247,14 +247,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a88d828c5c07304ebb322077f82b655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotScript: {fileID: 0}
-  inventoryScript: {fileID: 0}
-  bagScript: {fileID: 0}
   healthSlider: {fileID: 0}
   currentHealth: 0
   maxHealth: 50
-  attack: 1.5
-  defence: 0.5
+  attackRate: 2
+  cooldown: 0
+  attack: 15
+  defence: 5
   level: {fileID: 0}
   ExpSlider: {fileID: 0}
   currentExperience: 0
@@ -337,7 +336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidBody2D: {fileID: 6280795500673890595}
   skeletonAnimation: {fileID: 4173196996620998195}
-  speed: 10
+  speed: 15
 --- !u!114 &-6899857358225648782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366,7 +365,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventoryScript: {fileID: 0}
   bagScript: {fileID: 0}
-  slotScript: {fileID: 0}
   appleCount: 0
   gemCount: 0
 --- !u!1 &1663117874985074212
