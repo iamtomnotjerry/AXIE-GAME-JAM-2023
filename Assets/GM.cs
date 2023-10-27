@@ -88,4 +88,6 @@ public class GM : MonoBehaviour
         bossHealthBar.transform.GetChild(1).gameObject.SetActive(true);
         bossHealthBar.transform.GetChild(2).gameObject.SetActive(true);
     }
+
+
 }

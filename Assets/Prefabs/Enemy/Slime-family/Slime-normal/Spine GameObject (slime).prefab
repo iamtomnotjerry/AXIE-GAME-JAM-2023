@@ -205,7 +205,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   _animationName: 
   loop: 1
-  timeScale: 1
+  timeScale: 1.5
 --- !u!95 &4575374148680526270
 Animator:
   serializedVersion: 7
@@ -314,11 +314,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  health: 500
+  health: 1
   attack: 20
   speed: 4
-  attackRange: 3
+  attackRange: 4
   attackRate: 1
+  expAmount: 10
 --- !u!114 &28097391906996709
 MonoBehaviour:
   m_ObjectHideFlags: 0
