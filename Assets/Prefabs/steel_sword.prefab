@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2649758933144446436}
   - component: {fileID: 2159437070230415089}
   - component: {fileID: 2305122464252862860}
+  - component: {fileID: 3108718843378639833}
   m_Layer: 0
   m_Name: steel_sword
   m_TagString: itemSword
@@ -116,7 +117,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -146,3 +147,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SwordDamage: 80
   PlayerAttackDam: 0
+--- !u!114 &3108718843378639833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521104405242307916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 191c5285a76492a408301db36a8b0eee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 4
