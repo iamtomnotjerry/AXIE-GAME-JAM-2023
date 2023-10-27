@@ -39,20 +39,22 @@ public class Player : MonoBehaviour
     public void UpdateHealth(float mod)
     {
         currentHealth += mod; // Update player's health
-        if (currentHealth > maxHealth)
-        {
-            currentHealth = maxHealth; // Ensure health doesn't exceed the maximum
-        }
-        else if (currentHealth <= 0)
-        {
-            currentHealth = 0f; // Player's health reached zero, perform respawn logic
-        }
     }
     public void TakeDamage(float damage)
     {
         damage = damage - defence;
         currentHealth -= damage; // Apply damage to the player
-        //Debug.Log(currentHealth);
+    }
+    private bool isDead;
+    public GameObject gameOverUI;
+    void Update()
+    {
+        if (currentHealth < 0 && !isDead)
+        {
+            Debug.Log("A");
+            gameOverUI.SetActive(true);
+            isDead = true;
+        }
     }
     public void ParticleDamage(float damage)
     {
@@ -126,6 +128,7 @@ public class Player : MonoBehaviour
     
     private void Start()
     {
+        gameOverUI = GameObject.FindGameObjectWithTag("GameOverScreen").transform.GetChild(0).gameObject;
         currentHealth = maxHealth;  // Initialize health
         healthSlider = transform.GetChild(1).GetChild(0).gameObject; // Find the health slider GameObject
         ExpSlider = GameObject.FindGameObjectWithTag("ExpBar");
