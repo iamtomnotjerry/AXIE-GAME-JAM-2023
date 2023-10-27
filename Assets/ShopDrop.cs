@@ -8,6 +8,7 @@ public class ShopDrop : MonoBehaviour
 {
     public GameObject weaponSpawner;
     [SerializeField] private GameObject priceText;
+    [SerializeField] private GameObject messageBox;
     public void SpawnWeapon()
     {
         if (canBuy())
@@ -17,7 +18,7 @@ public class ShopDrop : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Can't buy");
+            StartCoroutine(GemWarning());
         }
     }
 
@@ -30,5 +31,14 @@ public class ShopDrop : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public IEnumerator GemWarning()
+    {
+        messageBox.GetComponent<Text>().text = "Not enough gems!";
+        messageBox.transform.parent.gameObject.SetActive(true);
+        yield return new WaitForSeconds(1);
+        messageBox.GetComponent<Text>().text = "MUST DEFEAT ALL ENEMIES BEFORE OPENING THE SHOP";
+        messageBox.transform.parent.gameObject.SetActive(false);
     }
 }
