@@ -6,11 +6,16 @@ using UnityEngine;
 public class SelfDelete : MonoBehaviour
 {
     [SerializeField] private GameObject parent;
-    // Start is called before the first frame update
+    [SerializeField] private ShopDrop shopDrop;
+    private void Start()
+    {
+        shopDrop = GetComponent<ShopDrop>();
+    }
     public void delete(){
         Destroy(gameObject);
     }
-    public void deleteParent(){
-        Destroy(parent.gameObject);
+    public void deleteParent()
+    {
+            Destroy(parent.gameObject);
     }
 }

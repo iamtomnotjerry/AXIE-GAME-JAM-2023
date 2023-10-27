@@ -37,7 +37,7 @@ public class Boss : MonoBehaviour
     {
         playerApproached = Vector2.Distance(transform.position, player.transform.position) <= BossState.attackRange;
         Enemy_movement();
-        Enemy_attack();
+        //Enemy_attack();
     }
 
     private void Enemy_movement()
@@ -64,7 +64,7 @@ public class Boss : MonoBehaviour
 
 
 
-    private void Enemy_attack()
+    /*private void Enemy_attack()
     {
         if (cooldown > 0)
         {
@@ -75,5 +75,5 @@ public class Boss : MonoBehaviour
             enemyAttack.Attack();
             cooldown = BossState.attackRate;
         }
-    }
+    }*/
 }
