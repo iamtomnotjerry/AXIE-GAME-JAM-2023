@@ -81,7 +81,6 @@ public class Enemy_Stats : MonoBehaviour
             TakeDamage(SwordDamage + PlayerAttackDam);
             // Create a loot drop at the enemy's position.
             GetComponent<LootBag>().InstantiateLoot(transform.position);
-
             // Add experience points to the player.
             ExperienceManager.Instance.AddExperience(expAmount);
         }
