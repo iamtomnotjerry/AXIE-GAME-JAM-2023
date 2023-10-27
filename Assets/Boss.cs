@@ -10,7 +10,6 @@ public class Boss : MonoBehaviour
 {
 
     private BossState BossState;
-    [SerializeField] private Player theBoss;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
 

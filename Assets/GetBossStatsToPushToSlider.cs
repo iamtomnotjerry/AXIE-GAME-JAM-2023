@@ -39,9 +39,4 @@ public class GetBossStatsToPushToSlider : MonoBehaviour
             Debug.LogError("HealthSlider object not found with the 'HealthBar' tag.");
         }
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
 }
