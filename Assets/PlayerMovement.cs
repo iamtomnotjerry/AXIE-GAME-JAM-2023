@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
         float horizontalMove = horizontal * speed;
-        float verticalMove = vertical * speed * 0.6f;
+        float verticalMove = vertical * speed;
         rigidBody2D.velocity = new Vector2(horizontalMove, verticalMove); // Apply movement to the player
 
         if (horizontal != 0 || vertical != 0)

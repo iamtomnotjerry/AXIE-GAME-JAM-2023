@@ -27,7 +27,7 @@ public class Enemy_Stats : MonoBehaviour
     [SerializeField] public float attackRate = 1f;
 
     // Experience points awarded when the enemy is defeated (set to 20).
-    private float expAmount = 20;
+    [SerializeField] private float expAmount = 20;
 
     // A count of how many enemies have been killed (not used in this script).
     private int enemyKilled;
@@ -63,11 +63,7 @@ public class Enemy_Stats : MonoBehaviour
                 gm.enemyKilled++;
             }
 
-            // Create a loot drop at the enemy's position.
-            GetComponent<LootBag>().InstantiateLoot(transform.position);
-
-            // Add experience points to the player.
-            ExperienceManager.Instance.AddExperience(expAmount);
+            
         }
     }
 
@@ -83,6 +79,11 @@ public class Enemy_Stats : MonoBehaviour
 
             // Call the TakeDamage method, applying the combined damage from the sword and player's attack.
             TakeDamage(SwordDamage + PlayerAttackDam);
+            // Create a loot drop at the enemy's position.
+            GetComponent<LootBag>().InstantiateLoot(transform.position);
+
+            // Add experience points to the player.
+            ExperienceManager.Instance.AddExperience(expAmount);
         }
     }
 }

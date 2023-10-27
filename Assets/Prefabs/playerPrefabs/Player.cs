@@ -100,7 +100,11 @@ public class Player : MonoBehaviour
     private void levelUp()
     {
         maxHealth += 10;
-        currentHealth += maxHealth*0.25f;
+        currentHealth += 10;
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth; // Ensure health doesn't exceed the maximum
+        }
         currentLevel++;
         currentExperience = 0;
         maxExperience = CalculateMaxExperience(currentLevel + 1);
