@@ -32,6 +32,9 @@ public class shopOpenClose : MonoBehaviour
             } else {
                 shopUI.transform.GetChild(1).gameObject.SetActive(true);
             }
+            if (gm.GetComponent<EnemyGrade>().currentGradePhase > 4){
+                gm.GetComponent<EnemyGrade>().currentGradePhase = 4;
+            }
         }
     }
 
