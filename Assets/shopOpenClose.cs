@@ -48,14 +48,4 @@ public class shopOpenClose : MonoBehaviour
         if (enemy == null) return true;
         return false;
     }
-    
-    // public IEnumerator EnemyNotClearedWarning(){
-    //     while (true){
-    //         Debug.Log("accessed the script");
-    //         shopUI.transform.GetChild(1).gameObject.SetActive(true);
-    //         yield return new WaitForSeconds(4f);
-            
-    //         yield break;
-    //     }
-    //}
 }

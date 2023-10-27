@@ -5,8 +5,15 @@ using UnityEngine;
 public class GM : MonoBehaviour
 {
     public GameObject bossPrefab; // The prefab of your boss character
+    private GameObject nextLvlButton; // The next lvl button
+    private Player boss; // Confusing, but this holds the boss Stats
     private bool bossSpawned;
     public int enemyKilled = 0;
+    private void Awake()
+    {
+        nextLvlButton = GameObject.FindWithTag("Finish");
+        nextLvlButton.SetActive(false);
+    }
     // Start is called before the first frame update
     void Start()
     {
@@ -16,13 +23,20 @@ public class GM : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // bossPrefab = GameObject.FindWithTag("Player");
         if (enemyKilled >= 18 && !bossSpawned)
         {
-
-                spawnBoss();
-                bossSpawned = true; // Set
-            
+            spawnBoss();
+            //Get the boss HP component
+            boss = GameObject.FindWithTag("Boss").GetComponent<Player>();
+            bossSpawned = true; // Set
+        }
+        if (!bossSpawned) { return; } // Guard clause of whether the boss is spawned or not;
+        //Event boss dies
+        if (boss.currentHealth <= 0 && boss.gameObject != null)
+        {
+            nextLvlButton.SetActive(true);
+            Destroy(boss.gameObject);
+            Time.timeScale = 0f;
         }
     }
     GameObject spawnBoss()
@@ -74,4 +88,6 @@ public class GM : MonoBehaviour
         bossHealthBar.transform.GetChild(1).gameObject.SetActive(true);
         bossHealthBar.transform.GetChild(2).gameObject.SetActive(true);
     }
+
+
 }

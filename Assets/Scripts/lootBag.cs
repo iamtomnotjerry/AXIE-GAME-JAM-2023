@@ -32,8 +32,6 @@ public class LootBag : MonoBehaviour
         {
             GameObject lootGameObject = Instantiate(droppedItemPrefab, spawnPosition, Quaternion.identity);
             lootGameObject.GetComponent<SpriteRenderer>().sprite = lootList.Find(item => item.lootName == droppedItemName).lootSprite;
-
-            // Set the tag based on the loot name
             lootGameObject.tag = droppedItemName;
         }
     }

@@ -3,7 +3,14 @@ guid: 3275aec6f71aec84c85b450ecca06e80
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - theBoss: {instanceID: 0}
+  - SkeletonAnimation: {instanceID: 0}
+  - enemyAttack: {instanceID: 0}
+  - player: {instanceID: 0}
+  - nextLvlButton: {fileID: 2945676120348295185, guid: 4f73296930a0c0444a8717b09f3b61d5, type: 3}
+  - hpslide: {instanceID: 0}
+  - boss: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

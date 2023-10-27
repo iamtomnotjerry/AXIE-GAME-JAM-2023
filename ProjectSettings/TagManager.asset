@@ -21,6 +21,7 @@ TagManager:
   - Apple
   - BossAttack
   - ShopArea
+  - GameOverScreen
   layers:
   - Default
   - TransparentFX
