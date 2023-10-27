@@ -2186,8 +2186,8 @@ GameObject:
   - component: {fileID: 529480130}
   - component: {fileID: 529480129}
   - component: {fileID: 529480128}
-  - component: {fileID: 529480127}
   - component: {fileID: 529480126}
+  - component: {fileID: 529480131}
   m_Layer: 5
   m_Name: Button (Legacy)
   m_TagString: Untagged
@@ -2232,20 +2232,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 521104405242307916, guid: 48c73f9b8868f6e4ea931a0e8320aa77, type: 3}
   priceText: {fileID: 1930738470}
---- !u!114 &529480127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 529480124}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cdc5f110282554dbde0a65e02aa0a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parent: {fileID: 964421257}
-  shopDrop: {fileID: 0}
 --- !u!114 &529480128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2290,9 +2276,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 529480127}
-        m_TargetAssemblyTypeName: SelfDelete, Assembly-CSharp
-        m_MethodName: deleteParent
+      - m_Target: {fileID: 529480131}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2352,6 +2338,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529480124}
   m_CullTransparentMesh: 1
+--- !u!114 &529480131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529480124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6496ad3369750241b0bef9c40547980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parent: {fileID: 1497197658}
+  shopDrop: {fileID: 0}
 --- !u!1 &597907550
 GameObject:
   m_ObjectHideFlags: 0
@@ -4228,8 +4228,8 @@ GameObject:
   - component: {fileID: 1462695159}
   - component: {fileID: 1462695158}
   - component: {fileID: 1462695157}
-  - component: {fileID: 1462695156}
   - component: {fileID: 1462695155}
+  - component: {fileID: 1462695160}
   m_Layer: 5
   m_Name: Button (Legacy) (4)
   m_TagString: Untagged
@@ -4274,20 +4274,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 4515125002090983903, guid: 60e195fd5cc0e824cb6a9746808f1c60, type: 3}
   priceText: {fileID: 1312883300}
---- !u!114 &1462695156
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1462695153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cdc5f110282554dbde0a65e02aa0a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parent: {fileID: 755708869}
-  shopDrop: {fileID: 0}
 --- !u!114 &1462695157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4332,9 +4318,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1462695156}
-        m_TargetAssemblyTypeName: SelfDelete, Assembly-CSharp
-        m_MethodName: deleteParent
+      - m_Target: {fileID: 1462695160}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4394,6 +4380,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1462695153}
   m_CullTransparentMesh: 1
+--- !u!114 &1462695160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462695153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6496ad3369750241b0bef9c40547980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parent: {fileID: 755708869}
+  shopDrop: {fileID: 0}
 --- !u!1 &1477441550
 GameObject:
   m_ObjectHideFlags: 0
@@ -4564,8 +4564,8 @@ GameObject:
   - component: {fileID: 1524550396}
   - component: {fileID: 1524550395}
   - component: {fileID: 1524550394}
-  - component: {fileID: 1524550393}
   - component: {fileID: 1524550392}
+  - component: {fileID: 1524550397}
   m_Layer: 5
   m_Name: Button (Legacy) (3)
   m_TagString: Untagged
@@ -4610,20 +4610,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 1418071453848461517, guid: e23e5182fa130404689495a68058c186, type: 3}
   priceText: {fileID: 78731893}
---- !u!114 &1524550393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524550390}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cdc5f110282554dbde0a65e02aa0a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parent: {fileID: 396275050}
-  shopDrop: {fileID: 0}
 --- !u!114 &1524550394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4668,9 +4654,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1524550393}
-        m_TargetAssemblyTypeName: SelfDelete, Assembly-CSharp
-        m_MethodName: deleteParent
+      - m_Target: {fileID: 1524550397}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4730,6 +4716,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524550390}
   m_CullTransparentMesh: 1
+--- !u!114 &1524550397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524550390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6496ad3369750241b0bef9c40547980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parent: {fileID: 396275050}
+  shopDrop: {fileID: 0}
 --- !u!1 &1528733105
 GameObject:
   m_ObjectHideFlags: 0
@@ -4929,8 +4929,8 @@ GameObject:
   - component: {fileID: 1554399826}
   - component: {fileID: 1554399825}
   - component: {fileID: 1554399824}
-  - component: {fileID: 1554399823}
   - component: {fileID: 1554399827}
+  - component: {fileID: 1554399828}
   m_Layer: 5
   m_Name: Button (Legacy)
   m_TagString: Untagged
@@ -4961,20 +4961,6 @@ RectTransform:
   m_AnchoredPosition: {x: -1, y: 0}
   m_SizeDelta: {x: 602, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1554399823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1554399821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cdc5f110282554dbde0a65e02aa0a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parent: {fileID: 964421257}
-  shopDrop: {fileID: 0}
 --- !u!114 &1554399824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5019,9 +5005,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1554399823}
-        m_TargetAssemblyTypeName: SelfDelete, Assembly-CSharp
-        m_MethodName: deleteParent
+      - m_Target: {fileID: 1554399827}
+        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
+        m_MethodName: SpawnWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5031,9 +5017,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1554399827}
-        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
-        m_MethodName: SpawnWeapon
+      - m_Target: {fileID: 1554399828}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5095,6 +5081,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 1705784400547467860, guid: abf68f3285e3d3546b839e801571b233, type: 3}
   priceText: {fileID: 266875486}
+--- !u!114 &1554399828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554399821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6496ad3369750241b0bef9c40547980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parent: {fileID: 964421257}
+  shopDrop: {fileID: 0}
 --- !u!1 &1585324843
 GameObject:
   m_ObjectHideFlags: 0
@@ -5911,8 +5911,8 @@ GameObject:
   - component: {fileID: 1812046438}
   - component: {fileID: 1812046437}
   - component: {fileID: 1812046436}
-  - component: {fileID: 1812046435}
   - component: {fileID: 1812046434}
+  - component: {fileID: 1812046439}
   m_Layer: 5
   m_Name: Button (Legacy) (1)
   m_TagString: Untagged
@@ -5957,20 +5957,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 6129227938788226585, guid: 219870a7d08e19341a2219673c457349, type: 3}
   priceText: {fileID: 293950194}
---- !u!114 &1812046435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1812046432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cdc5f110282554dbde0a65e02aa0a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parent: {fileID: 633820221}
-  shopDrop: {fileID: 0}
 --- !u!114 &1812046436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6015,9 +6001,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1812046435}
-        m_TargetAssemblyTypeName: SelfDelete, Assembly-CSharp
-        m_MethodName: deleteParent
+      - m_Target: {fileID: 1812046439}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6077,6 +6063,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1812046432}
   m_CullTransparentMesh: 1
+--- !u!114 &1812046439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812046432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6496ad3369750241b0bef9c40547980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parent: {fileID: 633820221}
+  shopDrop: {fileID: 0}
 --- !u!1 &1869996337
 GameObject:
   m_ObjectHideFlags: 0
