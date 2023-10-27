@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 56042297539796639}
   - component: {fileID: 2393981849858177815}
   - component: {fileID: 739803361109855701}
+  - component: {fileID: 3746704471168743558}
   m_Layer: 0
   m_Name: Spine GameObject (treant-fighter)
   m_TagString: Enemy
@@ -326,4 +327,20 @@ MonoBehaviour:
   speed: 2
   attackRange: 4
   attackRate: 1
-  healthSlider: {fileID: 0}
+  expAmount: 20
+--- !u!114 &3746704471168743558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664010805456119570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c86a5b4178323b245b91ec8a15fa13bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  droppedItemPrefab: {fileID: 4283216745834586739, guid: 49af3c39654091946ad5039072548211, type: 3}
+  lootList:
+  - {fileID: 11400000, guid: 98c9ac648ba199240a85b4aa47ac4752, type: 2}
+  - {fileID: 11400000, guid: 9a5971f5328f34740b86472020e271f0, type: 2}

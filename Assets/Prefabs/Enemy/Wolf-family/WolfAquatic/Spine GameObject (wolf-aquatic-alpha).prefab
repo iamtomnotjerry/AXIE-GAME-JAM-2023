@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 3366944816057386413}
   - component: {fileID: 5681489232375272459}
   - component: {fileID: 3018617163603807428}
+  - component: {fileID: 3521466811979436812}
   m_Layer: 0
   m_Name: Spine GameObject (wolf-aquatic-alpha)
   m_TagString: Enemy
@@ -245,6 +246,22 @@ MonoBehaviour:
   attackRange: 1
   attackRate: 1
   expAmount: 20
+--- !u!114 &3521466811979436812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051909816849555069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c86a5b4178323b245b91ec8a15fa13bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  droppedItemPrefab: {fileID: 4283216745834586739, guid: 49af3c39654091946ad5039072548211, type: 3}
+  lootList:
+  - {fileID: 11400000, guid: 9a5971f5328f34740b86472020e271f0, type: 2}
+  - {fileID: 11400000, guid: 98c9ac648ba199240a85b4aa47ac4752, type: 2}
 --- !u!1 &6205119760543724832
 GameObject:
   m_ObjectHideFlags: 0
