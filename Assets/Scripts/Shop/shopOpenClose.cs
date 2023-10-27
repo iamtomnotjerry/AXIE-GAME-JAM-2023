@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -10,6 +11,7 @@ public class shopOpenClose : MonoBehaviour
     // Start is called before the first frame update
     public List<GameObject> enemySpawners = new List<GameObject>();
     private bool shopOpening;
+
     void Start()
     {
         shopUI = GameObject.Find("UI_Shop");
@@ -37,7 +39,14 @@ public class shopOpenClose : MonoBehaviour
         if(other.CompareTag("Player")){
             //Closing the shop make enemmies appear
             if (shopOpening){
-                enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase++].gameObject.SetActive(true);
+                enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase].gameObject.GetComponent<spawnerEnemyScript>().SpawnEnemy();
+
+                try{
+                    enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase - 1].gameObject.GetComponent<spawnerEnemyScript>().SpawnEnemy();
+                } catch (Exception ex) {
+                    Debug.LogException(ex, this);
+                }
+                gm.GetComponent<EnemyGrade>().currentGradePhase ++;
             }
             ShopClose();
         }
