@@ -14,10 +14,8 @@ public class SelfDelete : MonoBehaviour
     public void delete(){
         Destroy(gameObject);
     }
-    public void deleteParent(){
-        if (shopDrop.canBuy())
-        {
+    public void deleteParent()
+    {
             Destroy(parent.gameObject);
-        }
     }
 }
