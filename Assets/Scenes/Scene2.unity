@@ -1670,6 +1670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 335119804}
   - component: {fileID: 335119803}
+  - component: {fileID: 335119805}
   m_Layer: 0
   m_Name: spawnerTreant
   m_TagString: Untagged
@@ -1706,6 +1707,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1650053666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &335119805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335119802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 5
+  currentGradePhase: 0
 --- !u!1 &363392964
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,6 +2057,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shopUI: {fileID: 0}
+  gm: {fileID: 1650053664}
+  enemySpawners:
+  - {fileID: 1509685153}
+  - {fileID: 1477441550}
+  - {fileID: 1289358913}
+  - {fileID: 851255330}
+  - {fileID: 335119802}
 --- !u!1 &426913566
 GameObject:
   m_ObjectHideFlags: 0
@@ -3340,6 +3362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 851255332}
   - component: {fileID: 851255331}
+  - component: {fileID: 851255333}
   m_Layer: 0
   m_Name: spawnerWolfAqua
   m_TagString: Untagged
@@ -3376,52 +3399,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1650053666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &918257724
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 918257726}
-  - component: {fileID: 918257725}
-  m_Layer: 0
-  m_Name: spawnerSlimeNormal
-  m_TagString: Untagged
-  m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &918257725
+--- !u!114 &851255333
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 918257724}
+  m_GameObject: {fileID: 851255330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc499c13c534da54398ab764dc06c4f1, type: 3}
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefabs: {fileID: 4840279242057202371, guid: b762dd17da043fe42b61c66578dbf6e9, type: 3}
-  numberSpawn: 0
---- !u!4 &918257726
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 918257724}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  grade: 4
+  currentGradePhase: 0
 --- !u!1 &964421257
 GameObject:
   m_ObjectHideFlags: 0
@@ -3804,6 +3795,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1289358915}
   - component: {fileID: 1289358914}
+  - component: {fileID: 1289358916}
   m_Layer: 0
   m_Name: spawnerWolfAlpha
   m_TagString: Untagged
@@ -3840,6 +3832,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1650053666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 96.811}
+--- !u!114 &1289358916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289358913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 3
+  currentGradePhase: 0
 --- !u!1 &1302229797
 GameObject:
   m_ObjectHideFlags: 0
@@ -4505,13 +4511,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1477441552}
   - component: {fileID: 1477441551}
+  - component: {fileID: 1477441553}
   m_Layer: 0
-  m_Name: spawnerSlimeAtack
+  m_Name: spawnerSlimeAttack
   m_TagString: Untagged
   m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1477441551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4535,12 +4542,26 @@ Transform:
   m_GameObject: {fileID: 1477441550}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.79, y: 5.48, z: 0.11070911}
+  m_LocalPosition: {x: -13.790001, y: 5.48, z: 0.11070911}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1650053666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 96.811}
+--- !u!114 &1477441553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477441550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 2
+  currentGradePhase: 0
 --- !u!1 &1497197658
 GameObject:
   m_ObjectHideFlags: 0
@@ -4591,8 +4612,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1509685155}
   - component: {fileID: 1509685154}
+  - component: {fileID: 1509685156}
   m_Layer: 0
-  m_Name: spawnerSlimeAtack (1)
+  m_Name: spawnerSlimeNormal
   m_TagString: Untagged
   m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -4627,6 +4649,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1650053666}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 96.811}
+--- !u!114 &1509685156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509685153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 1
+  currentGradePhase: 0
 --- !u!1 &1524550390
 GameObject:
   m_ObjectHideFlags: 0
@@ -5321,6 +5357,7 @@ GameObject:
   - component: {fileID: 1650053667}
   - component: {fileID: 1650053668}
   - component: {fileID: 1650053669}
+  - component: {fileID: 1650053670}
   m_Layer: 0
   m_Name: GM
   m_TagString: GameController
@@ -5341,7 +5378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossPrefab: {fileID: 0}
-  enemyKilled: 17
+  enemyKilled: 1
 --- !u!4 &1650053666
 Transform:
   m_ObjectHideFlags: 0
@@ -5355,10 +5392,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1289358915}
-  - {fileID: 851255332}
   - {fileID: 1509685155}
   - {fileID: 1477441552}
+  - {fileID: 1289358915}
+  - {fileID: 851255332}
   - {fileID: 335119804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5399,6 +5436,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72be37d7a8747274991aeadb76676b7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1650053670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650053664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337fa00150539274a88f4bb100f0994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grade: 0
+  currentGradePhase: 0
 --- !u!1 &1657313034
 GameObject:
   m_ObjectHideFlags: 0
@@ -6977,7 +7028,6 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 918257726}
   - {fileID: 13073059}
   - {fileID: 1340492377}
   - {fileID: 149144739}
