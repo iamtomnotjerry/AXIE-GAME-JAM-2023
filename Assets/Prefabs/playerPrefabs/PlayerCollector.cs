@@ -17,6 +17,7 @@ public class PlayerCollector : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Apple collection
         if (other.gameObject.CompareTag("Apple"))
         {
             Destroy(other.gameObject);
@@ -26,7 +27,7 @@ public class PlayerCollector : MonoBehaviour
             bagScript.AddItem(apple);
         }
 
-        // Gem 
+        // Gem collection
         if (other.gameObject.CompareTag("Gem"))
         {
             Destroy(other.gameObject);

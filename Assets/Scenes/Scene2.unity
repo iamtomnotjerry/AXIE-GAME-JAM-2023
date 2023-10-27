@@ -442,7 +442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 200
+  m_text: 50
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -948,7 +948,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 50
+  m_text: 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1300,7 +1300,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: 25
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2232,6 +2232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 521104405242307916, guid: 48c73f9b8868f6e4ea931a0e8320aa77, type: 3}
   priceText: {fileID: 1930738470}
+  messageBox: {fileID: 1134909786}
 --- !u!114 &529480128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3486,7 +3487,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: MUST DEFEAT ALL ENEMY BEFORE OPENING THE SHOP
+  m_Text: MUST DEFEAT ALL ENEMIES BEFORE OPENING THE SHOP
 --- !u!222 &1134909789
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3912,7 +3913,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 300
+  m_text: 150
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4274,6 +4275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 4515125002090983903, guid: 60e195fd5cc0e824cb6a9746808f1c60, type: 3}
   priceText: {fileID: 1312883300}
+  messageBox: {fileID: 1134909786}
 --- !u!114 &1462695157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4610,6 +4612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 1418071453848461517, guid: e23e5182fa130404689495a68058c186, type: 3}
   priceText: {fileID: 78731893}
+  messageBox: {fileID: 1134909786}
 --- !u!114 &1524550394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5081,6 +5084,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 1705784400547467860, guid: abf68f3285e3d3546b839e801571b233, type: 3}
   priceText: {fileID: 266875486}
+  messageBox: {fileID: 1134909786}
 --- !u!114 &1554399828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5957,6 +5961,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSpawner: {fileID: 6129227938788226585, guid: 219870a7d08e19341a2219673c457349, type: 3}
   priceText: {fileID: 293950194}
+  messageBox: {fileID: 1134909786}
 --- !u!114 &1812046436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6286,37 +6291,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1884345405}
   m_CullTransparentMesh: 1
---- !u!1 &1922855574
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1922855575}
-  m_Layer: 0
-  m_Name: Temp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1922855575
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1922855574}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 890.99646, y: 538.3722, z: 0.48268753}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1930738470
 GameObject:
   m_ObjectHideFlags: 0
@@ -6374,7 +6348,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 150
+  m_text: 75
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6905,4 +6879,3 @@ SceneRoots:
   - {fileID: 1302229799}
   - {fileID: 639113825}
   - {fileID: 300301012}
-  - {fileID: 1922855575}
