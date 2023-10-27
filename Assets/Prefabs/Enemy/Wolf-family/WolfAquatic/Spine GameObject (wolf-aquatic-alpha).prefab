@@ -239,12 +239,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  health: 200
+  health: 1
   attack: 2
   speed: 2
   attackRange: 1
   attackRate: 1
-  healthSlider: {fileID: 0}
+  expAmount: 20
 --- !u!1 &6205119760543724832
 GameObject:
   m_ObjectHideFlags: 0

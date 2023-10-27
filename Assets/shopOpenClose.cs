@@ -6,7 +6,10 @@ using UnityEngine;
 public class shopOpenClose : MonoBehaviour
 {
     [SerializeField] private GameObject shopUI;
+    [SerializeField] private GameObject gm;
     // Start is called before the first frame update
+    public List<GameObject> enemySpawners = new List<GameObject>();
+    private bool shopOpening;
     void Start()
     {
         shopUI = GameObject.Find("UI_Shop");
@@ -29,18 +32,29 @@ public class shopOpenClose : MonoBehaviour
             }
         }
     }
+
     private void OnTriggerExit2D(Collider2D other){
         if(other.CompareTag("Player")){
+            //Closing the shop make enemmies appear
+            if (shopOpening){
+                enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase++].gameObject.SetActive(true);
+            }
             ShopClose();
         }
     }
 
+    private void EnemyGradeUp(){
+
+    }
+
     private void ShopOpen(){
         shopUI.transform.GetChild(0).gameObject.SetActive(true);
+        shopOpening = true;
     }
     private void ShopClose(){
         shopUI.transform.GetChild(0).gameObject.SetActive(false);
         shopUI.transform.GetChild(1).gameObject.SetActive(false);
+        shopOpening = false;
     }
 
     private bool EnemyCleared(){
