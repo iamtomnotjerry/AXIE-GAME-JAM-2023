@@ -20,8 +20,6 @@ public class PlayerAttackBow : MonoBehaviour
 
     private void Start()
     {
-        // BowPowerSlider.value = 0f;
-        // BowPowerSlider.maxValue = MaxBowCharge;
     }
 
     private void Update()
@@ -33,7 +31,7 @@ public class PlayerAttackBow : MonoBehaviour
         else if (Input.GetMouseButtonUp(0) && IsCharging)
         {
             FireBow();
-            // AttackEffect.Play();
+
         }
         else if (IsCharging)
         {
