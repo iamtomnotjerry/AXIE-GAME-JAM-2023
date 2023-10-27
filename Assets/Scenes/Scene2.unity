@@ -2277,9 +2277,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 529480131}
-        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
-        m_MethodName: RemoveUI
+      - m_Target: {fileID: 529480126}
+        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
+        m_MethodName: SpawnWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2289,9 +2289,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 529480126}
-        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
-        m_MethodName: SpawnWeapon
+      - m_Target: {fileID: 529480131}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3656,8 +3656,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 550157867ab4d3c4f8627bae57a13fec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerScore: 3
-  scoreText: {fileID: 0}
 --- !u!4 &1215932000
 Transform:
   m_ObjectHideFlags: 0
@@ -4320,9 +4318,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1462695160}
-        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
-        m_MethodName: RemoveUI
+      - m_Target: {fileID: 1462695155}
+        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
+        m_MethodName: SpawnWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4332,9 +4330,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1462695155}
-        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
-        m_MethodName: SpawnWeapon
+      - m_Target: {fileID: 1462695160}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4657,9 +4655,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1524550397}
-        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
-        m_MethodName: RemoveUI
+      - m_Target: {fileID: 1524550392}
+        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
+        m_MethodName: SpawnWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4669,9 +4667,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1524550392}
-        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
-        m_MethodName: SpawnWeapon
+      - m_Target: {fileID: 1524550397}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6006,9 +6004,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1812046439}
-        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
-        m_MethodName: RemoveUI
+      - m_Target: {fileID: 1812046434}
+        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
+        m_MethodName: SpawnWeapon
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6018,9 +6016,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1812046434}
-        m_TargetAssemblyTypeName: ShopDrop, Assembly-CSharp
-        m_MethodName: SpawnWeapon
+      - m_Target: {fileID: 1812046439}
+        m_TargetAssemblyTypeName: DeleteShop, Assembly-CSharp
+        m_MethodName: RemoveUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
