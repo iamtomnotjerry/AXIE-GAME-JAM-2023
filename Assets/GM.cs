@@ -64,8 +64,8 @@ public class GM : MonoBehaviour
         GetBossStatsToPushToSlider bossStatsToPushToSlider = newBoss.AddComponent<GetBossStatsToPushToSlider>();
 
         newBoss.gameObject.tag = "Boss";
-        newBoss.transform.GetChild(0).GetChild(0).gameObject.tag = "BossAttack";
-        newBoss.transform.GetChild(0).GetChild(0).gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+        newBoss.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.tag = "BossAttack";
+        newBoss.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
         return newBoss;
     }
     private void EnableBossHealthBar(){
