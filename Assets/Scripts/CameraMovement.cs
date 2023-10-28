@@ -12,8 +12,13 @@ public class CameraMovement : MonoBehaviour
         if (playerPosition == null){
             playerPosition = GameObject.FindGameObjectWithTag("Player");
         }
-        if (playerPosition.transform.position.x <= 1 && playerPosition.transform.position.x >= -20){
-            transform.position = new Vector3(playerPosition.transform.position.x, 0, -10);
+        if (playerPosition.transform.position.x <= 26.5f && playerPosition.transform.position.x >= -26f)
+        {
+            transform.position = new Vector3(playerPosition.transform.position.x, transform.position.y, -10);
+        }
+        if (playerPosition.transform.position.y <= 22.5f && playerPosition.transform.position.y >= -22.5f)
+        {
+            transform.position = new Vector3(transform.position.x, playerPosition.transform.position.y, -10);
         }
     }
 }

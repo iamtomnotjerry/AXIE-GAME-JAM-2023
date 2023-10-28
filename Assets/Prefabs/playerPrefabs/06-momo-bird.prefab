@@ -198,6 +198,7 @@ GameObject:
   - component: {fileID: -3997368936369076437}
   - component: {fileID: -1381039130653347328}
   - component: {fileID: 4902029829129713087}
+  - component: {fileID: -3252568219095502969}
   m_Layer: 6
   m_Name: 06-momo-bird
   m_TagString: Player
@@ -215,7 +216,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.62, y: -2.108, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7489945319650143766}
@@ -389,6 +390,7 @@ MonoBehaviour:
   maxHealth: 50
   attackRate: 2
   cooldown: 0
+  gameOverUI: {fileID: 0}
   attack: 10
   defence: 10
   level: {fileID: 0}
@@ -441,6 +443,18 @@ MonoBehaviour:
   bagScript: {fileID: 0}
   appleCount: 0
   gemCount: 0
+--- !u!210 &-3252568219095502969
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634323167909755178}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &1638104757897902340
 GameObject:
   m_ObjectHideFlags: 0
