@@ -155,6 +155,7 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
+  takeDamageFx: {fileID: 5449494481808582780, guid: df864da5abcc15f4fbb402754f52abcd, type: 3}
 --- !u!58 &5293220767218191280
 CircleCollider2D:
   m_ObjectHideFlags: 0

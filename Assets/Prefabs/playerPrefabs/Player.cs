@@ -44,6 +44,8 @@ public class Player : MonoBehaviour
     {
         damage = damage - defence;
         currentHealth -= damage; // Apply damage to the player
+
+        //Take damage effect
     }
     private bool isDead;
     public GameObject gameOverUI;
@@ -59,6 +61,7 @@ public class Player : MonoBehaviour
     public void ParticleDamage(float damage)
     {
         TakeDamage(damage);
+        Instantiate(takeDamageFx, transform);
     }
     [Header("Player Attack Damge")]
     [SerializeField] public float attack = 10f;        // Attack power
@@ -74,6 +77,8 @@ public class Player : MonoBehaviour
     [SerializeField] private float currentExperience;
     [SerializeField] private float maxExperience;
     [SerializeField] private float currentLevel;
+    [Header("Other")]
+    [SerializeField] private ParticleSystem takeDamageFx;
     private void OnEnable()
     {
         ExperienceManager.Instance.OnExperienceChance += HandleExperienceChange;

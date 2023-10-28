@@ -188,6 +188,7 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
+  takeDamageFx: {fileID: 5449494481808582780, guid: df864da5abcc15f4fbb402754f52abcd, type: 3}
 --- !u!50 &3229765349428151811
 Rigidbody2D:
   serializedVersion: 4
