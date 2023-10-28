@@ -317,9 +317,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  health: 4000
-  attack: 40
-  speed: 6
+  health: 3200
+  attack: 35
+  speed: 8
   attackRange: 5
   attackRate: 1
   expAmount: 40

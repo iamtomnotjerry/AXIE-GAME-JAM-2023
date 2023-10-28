@@ -16,7 +16,6 @@ public class swordAttack : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other){
         if (other.CompareTag("Enemy") || other.CompareTag("Boss")){
-            Debug.Log("Particle here");
             Instantiate(HitEffect,new Vector2(transform.position.x, transform.position.y), transform.rotation);
             GetComponentInParent<SwordCoroutine>().StartSwordCooldown(swordCooldown);
         }

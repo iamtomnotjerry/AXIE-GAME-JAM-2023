@@ -322,13 +322,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  health: 8000
+  health: 6200
   attack: 80
   speed: 2
   attackRange: 4
   attackRate: 1
   expAmount: 20
-  attackSpeed: 1
 --- !u!114 &3746704471168743558
 MonoBehaviour:
   m_ObjectHideFlags: 0

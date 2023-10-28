@@ -31,12 +31,14 @@ public class Enemy_SlimeAttack : MonoBehaviour
     // Start is called before the first frame update
     private void Start()
     {
+
         //set references
         enemy_Stats = GetComponent<Enemy_Stats>();
         player = GameObject.FindWithTag("Player");
         //set variables
         cooldown = enemy_Stats.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
+        enemy_Stats.GetComponent<Enemy_Stats>().attack /= 2f;
     }
 
     // Update is called once per frame

@@ -13,10 +13,10 @@ public class DeleteShop : MonoBehaviour
     }
     public void RemoveUI()
     {
-        if (shopDrop.canBuy())
-        {
+        //if (shopDrop.canBuy())
+        //{
             parent.transform.GetChild(1).gameObject.SetActive(true);
             DestroyImmediate(gameObject);   
-        }
+        //}
     }
 }
