@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7411554113230899459}
   m_Layer: 7
   m_Name: stone_arrow
-  m_TagString: Untagged
+  m_TagString: itemBow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
