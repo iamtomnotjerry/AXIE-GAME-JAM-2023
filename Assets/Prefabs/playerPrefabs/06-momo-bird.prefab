@@ -398,6 +398,7 @@ MonoBehaviour:
   currentExperience: 0
   maxExperience: 100
   currentLevel: 1
+  takeDamageFx: {fileID: 5449494481808582780, guid: df864da5abcc15f4fbb402754f52abcd, type: 3}
 --- !u!114 &-3997368936369076437
 MonoBehaviour:
   m_ObjectHideFlags: 0
