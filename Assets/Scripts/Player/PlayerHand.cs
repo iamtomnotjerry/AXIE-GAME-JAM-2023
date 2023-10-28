@@ -15,7 +15,7 @@ public class PlayerHand : MonoBehaviour
     [SerializeField] private GameObject hand;            // Reference to the hand GameObject
     //Child objects of hand
     private GameObject hand1; // carry sword
-    private GameObject hand2; // carrt bow
+    private GameObject hand2; // carry bow
     private bool enableRotateHand = true; // Flag to enable/disable hand rotation
     private void RotateHand()
     {
