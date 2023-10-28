@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Spine.Unity;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -42,13 +43,14 @@ public class Enemy_SlimeAttack : MonoBehaviour
     private void Update()
     {
         playerApproached = Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange && Math.Abs(transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.2;        Enemy_movement();
-        Enemy_attack();
+        
+         Enemy_attack();
     }
 
     private void Enemy_movement()
     {
         //Make enemy move toward player
-        if (!playerApproached)
+        if (!playerApproached && enemy_Stats.speed >= 0.5f)
         {
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * enemy_Stats.speed);
             SkeletonAnimation.loop = true;
