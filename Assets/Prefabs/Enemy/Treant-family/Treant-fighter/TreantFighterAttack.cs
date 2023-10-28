@@ -47,7 +47,7 @@ public class TreantFighterAttack : MonoBehaviour
         skeletonAnimation.AnimationName = "attack/ranged/cast-multi";
         animator.ResetTrigger("smash");
         animator.SetTrigger("diamond");
-        Instantiate(diamond_attack, enemy_TreantFighter.player_position, transform.rotation);
+        Instantiate(diamond_attack, enemy_TreantFighter.player.transform.position, transform.rotation);
     }
 
 

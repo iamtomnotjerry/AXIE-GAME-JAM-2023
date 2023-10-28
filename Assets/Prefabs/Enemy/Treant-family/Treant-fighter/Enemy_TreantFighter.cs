@@ -20,7 +20,7 @@ public class Enemy_TreantFighter : MonoBehaviour
     [SerializeField] private TreantFighterAttack enemyAttack;
 
     //Belows are for getting preference from others
-    [SerializeField] private GameObject player;
+    [SerializeField] public GameObject player;
     [SerializeField] private Slider hpslide;
 
     //Hidden variables, not to show
@@ -36,7 +36,7 @@ public class Enemy_TreantFighter : MonoBehaviour
         //set variables
         cooldown = enemy_Stats.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
-        player_position = player.transform.position;
+        //player_position = player.transform.position;
     }
 
     // Update is called once per frame

@@ -88,6 +88,7 @@ public class shopOpenClose : MonoBehaviour
         player.GetComponent<PlayerMovement>().speed = tempFloat;
         shopUI.transform.GetChild(0).gameObject.SetActive(false);
         shopUI.transform.GetChild(2).gameObject.SetActive(false);
+        toGetThePoint = false;
     }
 
     private bool EnemyCleared(){
