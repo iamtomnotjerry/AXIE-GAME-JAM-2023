@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ public class PlayerAttackBow : MonoBehaviour
     [SerializeField] SpriteRenderer ArrowGFX;
     // [SerializeField] Slider BowPowerSlider;
     [SerializeField] Transform Bow;
+    [SerializeField] private List<ParticleSystem> bowChargeFx = new List<ParticleSystem>();
 
     [Range(0, 10)]
     [SerializeField] float MaxBowCharge;
@@ -17,6 +19,7 @@ public class PlayerAttackBow : MonoBehaviour
     [SerializeField] float BowPower;
     float BowCharge;
     bool IsCharging = false;
+    int chargeStage = 0;
 
     private void Start()
     {
@@ -45,9 +48,11 @@ public class PlayerAttackBow : MonoBehaviour
 
     void StartChargingBow()
     {
+        if (transform.parent == null) { return; }
         IsCharging = true;
         ArrowGFX.enabled = true;
         BowCharge = 0f;
+        chargeStage = 0;
     }
 
     void ChargeBow()
@@ -58,12 +63,28 @@ public class PlayerAttackBow : MonoBehaviour
         {
             BowCharge = MaxBowCharge;
         }
+        if (BowCharge >= MaxBowCharge * 0.95 && chargeStage==2){
+            Destroy(transform.GetChild(1).gameObject);
+            Instantiate(bowChargeFx[2], transform);
+            chargeStage++;
+        } else if (BowCharge >= MaxBowCharge * 0.45 && chargeStage==1){
+            Destroy(transform.GetChild(1).gameObject);
+            Instantiate(bowChargeFx[1], transform);
+            chargeStage++;
+        } else if (BowCharge >= MaxBowCharge * 0.05 && chargeStage==0){
+            Instantiate(bowChargeFx[0], transform);
+            chargeStage++;
+        }
     }
 
     void FireBow()
     {
         IsCharging = false;
         ArrowGFX.enabled = false;
+
+        if (transform.childCount == 2){
+            Destroy(transform.GetChild(1).gameObject);
+        }
 
         float ArrowSpeed = BowCharge + BowPower;
         float ArrowDamage = BowCharge * BowPower;

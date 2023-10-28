@@ -6,6 +6,7 @@ public class Arrow : MonoBehaviour
 {
     [HideInInspector] public float ArrowVelocity = 100f;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private ParticleSystem HitEffect;
 
     public float ArrowDamage;
 
@@ -24,6 +25,7 @@ public class Arrow : MonoBehaviour
         if (other.gameObject.tag == "Enemy"){
             Debug.Log("Enemy attacked");
             Enemy_Stats Enemy_Stats = other.gameObject.GetComponent<Enemy_Stats>();
+            Instantiate(HitEffect,new Vector2(transform.position.x, transform.position.y), transform.rotation);
             Enemy_Stats.TakeDamage(ArrowDamage);
         }
         Destroy(gameObject);
