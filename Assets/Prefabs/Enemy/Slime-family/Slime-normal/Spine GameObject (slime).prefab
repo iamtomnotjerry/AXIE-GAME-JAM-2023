@@ -319,9 +319,10 @@ MonoBehaviour:
   health: 1000
   attack: 20
   speed: 4
-  attackRange: 4
+  attackRange: 2
   attackRate: 3.5
   expAmount: 10
+  attackSpeed: 1
 --- !u!114 &28097391906996709
 MonoBehaviour:
   m_ObjectHideFlags: 0

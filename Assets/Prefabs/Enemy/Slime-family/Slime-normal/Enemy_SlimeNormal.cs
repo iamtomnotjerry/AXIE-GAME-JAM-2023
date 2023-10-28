@@ -63,23 +63,10 @@ public class Enemy_SlimeNormal : MonoBehaviour
         if (cooldown > 0){
             cooldown -= Time.deltaTime;
         }
-
-        
         if (playerApproached && cooldown <= 0){
             enemyAttack.Attack();          
             cooldown = enemy_Stats.attackRate;
             //attack currently holding, update later;
         }
     }
-
-    // TO: check enemy current status like dead, buff, debuff
-    // DO NOT: put in Update()
-    // // RETURNING: dead, ...
-    // private string Enemy_status(){
-    //     if (health <= 0f){
-    //         return "dead";
-    //     }
-    //     //Hold for more status later 
-    //     return "";
-    // }
 }

@@ -322,7 +322,7 @@ MonoBehaviour:
   speed: 6
   attackRange: 5
   attackRate: 1
-  expAmount: 20
+  expAmount: 40
 --- !u!114 &-6543569682670324126
 MonoBehaviour:
   m_ObjectHideFlags: 0
