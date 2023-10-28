@@ -87,7 +87,6 @@ public class PlayerHand : MonoBehaviour
                 item.gameObject.transform.SetParent(hand1.transform); // Attach the collected item to the hand 1 that hold sword
                 item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
                 enableRotateHand = true; // Re-enable hand rotation
-                item.gameObject.GetComponent<swordAttack>().PlayerAttackDam = PlayerAttack;
                 Debug.Log("Sword picked up");
             } else {
                 Destroy(item.gameObject);

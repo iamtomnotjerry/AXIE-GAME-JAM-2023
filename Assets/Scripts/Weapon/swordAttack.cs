@@ -11,7 +11,9 @@ public class swordAttack : MonoBehaviour
     [SerializeField] public float PlayerAttackDam;
     [SerializeField] public float swordCooldown = 1f;
     [SerializeField] private ParticleSystem HitEffect;
-
+    private void Update() {
+        PlayerAttackDam = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().attack;
+    }
     void OnTriggerEnter2D(Collider2D other){
         if (other.CompareTag("Enemy") || other.CompareTag("Boss")){
             Debug.Log("Particle here");

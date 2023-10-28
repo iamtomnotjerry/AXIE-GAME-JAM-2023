@@ -102,7 +102,8 @@ public class Player : MonoBehaviour
     private float addHealth;
     private void levelUp()
     {
-        
+        attack += attack*0.1f;
+        defence += defence*0.1f;
         addHealth = maxHealth*0.1f;
         maxHealth += addHealth;
         currentHealth += addHealth;
