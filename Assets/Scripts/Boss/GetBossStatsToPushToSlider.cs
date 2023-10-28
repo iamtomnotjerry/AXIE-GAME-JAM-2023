@@ -7,7 +7,7 @@ public class GetBossStatsToPushToSlider : MonoBehaviour
 {
     [SerializeField] private GameObject healthSlider;
     [SerializeField] private Slider slider;
-    [SerializeField] private Player stats;
+    [SerializeField] private Boss stats;
     //private float maxHealth;
     // Start is called before the first frame update
 
@@ -19,7 +19,7 @@ public class GetBossStatsToPushToSlider : MonoBehaviour
 
     void Start()
     {
-        stats = GetComponent<Player>();
+        stats = GetComponent<Boss>();
         healthSlider = GameObject.FindGameObjectWithTag("BossHealthBar");
         if (healthSlider != null)
         {

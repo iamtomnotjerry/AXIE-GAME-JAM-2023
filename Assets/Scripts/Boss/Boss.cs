@@ -5,10 +5,11 @@ using Spine.Unity;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using UnityEditor;
 
 public class Boss : MonoBehaviour
 {
-
+    
     private BossState BossState;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
@@ -16,6 +17,18 @@ public class Boss : MonoBehaviour
     //Belows are for getting preference from others
     [SerializeField] private GameObject player;
     [SerializeField] private Slider hpslide;
+
+    [Header("Boss Stats")]
+    // Reference to the health slider GameObject
+    //private Slider slider;// The health slider
+    [SerializeField] public float currentHealth = 0f;  // Current health of the player
+    [SerializeField] public float maxHealth = 1500f;    // Maximum health of the player
+    //public float attackRate = 2f;
+    //public float cooldown = 0; 
+    [SerializeField] public float attack;
+    [SerializeField] private float defence;
+    [SerializeField] private float speed;
+
 
     //Hidden variables, not to show
     private bool isFlipped = false;
@@ -30,6 +43,11 @@ public class Boss : MonoBehaviour
         //set variables
         cooldown = BossState.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
+        attack = player.GetComponent<Player>().attack;
+        defence = player.GetComponent<Player>().defence;
+        maxHealth = player.GetComponent<Player>().maxHealth * 10;
+        currentHealth = maxHealth;
+        speed = player.GetComponent<PlayerMovement>().speed;
     }
 
     // Update is called once per frame
@@ -62,7 +80,18 @@ public class Boss : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D other){
+        if (other.CompareTag("itemSword")){
+            float playerDamage = player.GetComponent<Player>().attack;
+            float SwordDamage = player.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.GetComponent<swordAttack>().SwordDamage;
+            BossTakeDamage(playerDamage + SwordDamage);
+        }
+    }
 
+    private void BossTakeDamage(float damage){
+        damage -= defence;
+        currentHealth -= (damage >= 0f) ? damage : 0f;
+    }
 
     /*private void Enemy_attack()
     {

@@ -47,6 +47,7 @@ public class GM : MonoBehaviour
         PlayerHand PlayerHand = newBoss.GetComponent<PlayerHand>();
         Rigidbody2D Rigidbody2DBoss = newBoss.GetComponent<Rigidbody2D>();
         GameObject canvas = newBoss.transform.GetChild(1).gameObject;
+        Player player = newBoss.GetComponent<Player>();
 
         if (Rigidbody2DBoss != null)
         {
@@ -65,6 +66,10 @@ public class GM : MonoBehaviour
         if (canvas != null)
         {
             Destroy(canvas);
+        }
+        if (player != null)
+        {
+            Destroy(player);
         }
 
         EnableBossHealthBar();

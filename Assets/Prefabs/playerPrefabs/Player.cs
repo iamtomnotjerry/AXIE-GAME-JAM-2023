@@ -64,7 +64,7 @@ public class Player : MonoBehaviour
     [SerializeField] public float attack = 10f;        // Attack power
 
     [Header("Player Defence")]
-    [SerializeField] private float defence = 10f;       // Defense power
+    [SerializeField] public float defence = 10f;       // Defense power
 
     [Header("Player EXP")]
     [SerializeField] private GameObject level;
