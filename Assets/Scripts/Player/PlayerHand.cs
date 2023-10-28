@@ -16,7 +16,6 @@ public class PlayerHand : MonoBehaviour
     //Child objects of hand
     private GameObject hand1; // carry sword
     private GameObject hand2; // carrt bow
-
     private bool enableRotateHand = true; // Flag to enable/disable hand rotation
     private void RotateHand()
     {
@@ -26,13 +25,15 @@ public class PlayerHand : MonoBehaviour
     }
 
     private void SwitchHand(){
-        if (Input.GetKeyDown("1")){
-            hand1.SetActive(true);
-            hand2.SetActive(false);
-        }
-        if (Input.GetKeyDown("2")){
-            hand1.SetActive(false);
-            hand2.SetActive(true);
+        if (!hand.transform.GetChild(0).GetComponent<SwordCoroutine>().HandUnswitchable){
+            if (Input.GetKeyDown("1")){
+                hand1.SetActive(true);
+                hand2.SetActive(false);
+            }
+            if (Input.GetKeyDown("2")){
+                hand1.SetActive(false);
+                hand2.SetActive(true);
+            }
         }
     }
     //Compare grade of weapon, if sword call (,0), bow call (,1)
