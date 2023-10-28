@@ -321,6 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyDeadPrefab: {fileID: 103296, guid: 64213efe87b202141b44b6a613b892e9, type: 3}
   currentHealth: 0
   health: 8000
   attack: 80
@@ -328,6 +329,7 @@ MonoBehaviour:
   attackRange: 4
   attackRate: 1
   expAmount: 20
+  attackSpeed: 1
 --- !u!114 &3746704471168743558
 MonoBehaviour:
   m_ObjectHideFlags: 0

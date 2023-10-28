@@ -3,7 +3,8 @@ guid: 2a5ea3965cc3953448e97787aea1ce44
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - EnemyDeadPrefab: {fileID: 172590, guid: 93c383a7bb6b65547bc569e7d7f10507, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

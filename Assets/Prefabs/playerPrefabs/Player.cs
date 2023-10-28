@@ -42,7 +42,7 @@ public class Player : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
-        damage = damage - defence;
+        damage = damage*(1-(defence/100));
         currentHealth -= damage; // Apply damage to the player
 
         //Take damage effect

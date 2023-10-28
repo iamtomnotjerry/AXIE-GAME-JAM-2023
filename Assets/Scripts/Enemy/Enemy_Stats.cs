@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class Enemy_Stats : MonoBehaviour
 {
     // The enemy's current health (initially set to 0).
+    public GameObject EnemyDeadPrefab;
     [SerializeField] private float currentHealth = 0f;
 
     // The maximum health of the enemy (initially set to 5).
@@ -52,7 +53,12 @@ public class Enemy_Stats : MonoBehaviour
         // If the enemy's health drops to or below 0, it's destroyed.
         if (currentHealth <= 0)
         {
+            Vector3 spawnPosition = transform.position; // Use the spawner's position
+            Quaternion spawnRotation = Quaternion.identity; // No rotation
             Destroy(gameObject);
+            GameObject enemyDeadObject = Instantiate(EnemyDeadPrefab, spawnPosition, spawnRotation);
+            Destroy(enemyDeadObject, 3f);
+
 
             // Find the game manager ("GM") in the scene.
             GM gm = GameObject.FindWithTag("GameController").GetComponent<GM>();

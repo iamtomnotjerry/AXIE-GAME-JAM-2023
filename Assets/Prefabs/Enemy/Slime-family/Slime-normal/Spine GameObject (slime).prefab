@@ -315,6 +315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a5ea3965cc3953448e97787aea1ce44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyDeadPrefab: {fileID: 133150, guid: 76ea784c73256a744b24cba813a687e3, type: 3}
   currentHealth: 0
   health: 1000
   attack: 20
