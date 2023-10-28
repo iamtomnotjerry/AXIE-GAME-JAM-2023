@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 5115697219201658667}
   - component: {fileID: -5731953099641140115}
   - component: {fileID: -6266343861169416595}
+  - component: {fileID: 3461258285463888517}
   m_Layer: 6
   m_Name: 05-machito-reptile
   m_TagString: Player
@@ -68,7 +69,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.51, y: 0.99, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2535899073559216627}
@@ -295,6 +296,18 @@ MonoBehaviour:
   bagScript: {fileID: 0}
   appleCount: 0
   gemCount: 0
+--- !u!210 &3461258285463888517
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704734332777457259}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &1019734029100287223
 GameObject:
   m_ObjectHideFlags: 0

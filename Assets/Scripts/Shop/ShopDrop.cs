@@ -37,8 +37,11 @@ public class ShopDrop : MonoBehaviour
     {
         messageBox.GetComponent<Text>().text = "Not enough gems!";
         messageBox.transform.parent.gameObject.SetActive(true);
-        yield return new WaitForSeconds(1);
+        Debug.LogWarning("Help me");
+        yield return new WaitForSeconds(0.25f);
+        Debug.LogWarning("I'm a robot");
         messageBox.GetComponent<Text>().text = "MUST DEFEAT ALL ENEMIES BEFORE OPENING THE SHOP";
         messageBox.transform.parent.gameObject.SetActive(false);
+        Debug.LogWarning("I'm not a robot");
     }
 }
