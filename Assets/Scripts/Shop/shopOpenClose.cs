@@ -38,7 +38,7 @@ public class shopOpenClose : MonoBehaviour
     //     }
     // }
     private void OnTriggerEnter2D(Collider2D other){
-        player = other.gameObject;
+        player = GameObject.FindGameObjectWithTag("Player");
         if(other.CompareTag("Player")){
             if (EnemyCleared()){
                 toGetThePoint = true;
