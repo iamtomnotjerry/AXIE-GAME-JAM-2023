@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2159437070230415089}
   - component: {fileID: 2305122464252862860}
   - component: {fileID: 3108718843378639833}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: steel_sword
   m_TagString: itemSword
   m_Icon: {fileID: 0}
