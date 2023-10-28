@@ -5,7 +5,7 @@ using UnityEngine;
 public class BagScript : MonoBehaviour
 {
     [SerializeField] private GameObject slotPrefab;
-    private CanvasGroup canvasGroup;
+    public CanvasGroup canvasGroup;
 
     private List<SlotScript> slots = new List<SlotScript>();
 
