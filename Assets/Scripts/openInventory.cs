@@ -47,7 +47,7 @@ public class openInventory : MonoBehaviour
             statScript.OpenClose();
         }
     }
-    private void PushStats()
+    public void PushStats()
     {
         HP.GetComponent<TextMeshProUGUI>().text = player.currentHealth.ToString() + " / " + player.maxHealth.ToString();
         ATK.GetComponent<TextMeshProUGUI>().text = player.attack.ToString();

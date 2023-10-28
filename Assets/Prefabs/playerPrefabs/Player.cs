@@ -118,6 +118,7 @@ public class Player : MonoBehaviour
         }
         currentLevel++;
         currentExperience = 0;
+        FindFirstObjectByType<openInventory>().PushStats();
         maxExperience = CalculateMaxExperience(currentLevel + 1);
         if (slider != null)
         {
