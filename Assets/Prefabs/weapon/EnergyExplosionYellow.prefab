@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2485548597778405698}
   - component: {fileID: 5446247528254826970}
   - component: {fileID: 5863621688522490107}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4875,7 +4875,7 @@ GameObject:
   - component: {fileID: 8199891218688341060}
   - component: {fileID: 765455003810628335}
   - component: {fileID: 1595839327781890237}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9704,7 +9704,7 @@ GameObject:
   - component: {fileID: 8889642213355158710}
   - component: {fileID: 8904025820400753011}
   - component: {fileID: 6224156497340813165}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: EnergyExplosionYellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

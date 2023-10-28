@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6876878275740684287}
   - component: {fileID: 3444027323901391919}
   - component: {fileID: 8292036123457026089}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: lootPrefab
   m_TagString: Gem
   m_Icon: {fileID: 0}
