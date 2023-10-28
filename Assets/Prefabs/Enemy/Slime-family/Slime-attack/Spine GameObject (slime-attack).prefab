@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.5211091, y: 0.3245245}
+  m_Offset: {x: -0.5211091, y: 0.3304035}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0422182, y: 0.6661964}
+  m_Size: {x: 2.0422182, y: 1.1247545}
   m_EdgeRadius: 0
 --- !u!1 &8368815365131534832
 GameObject:
@@ -218,6 +218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3521b8f55044ee14f8f509ce939973f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemy_Stats: {fileID: -5605807291780260799}
 --- !u!114 &-1195630719844356602
 MonoBehaviour:
   m_ObjectHideFlags: 0

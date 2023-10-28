@@ -34,14 +34,14 @@ public class Enemy_SlimeNormal : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        playerApproached = Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange && (transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.2;
+        playerApproached = Math.Abs(transform.position.x - player.transform.position.x) <= enemy_Stats.attackRange && Math.Abs(transform.position.y - player.transform.position.y) <= enemy_Stats.attackRange*0.5;
         Enemy_movement();
         Enemy_attack();
     }
 
     private void Enemy_movement(){
         //Make enemy move toward player
-        if (!playerApproached){
+        if (!playerApproached && enemy_Stats.speed >= 0.5f){
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * enemy_Stats.speed); 
             SkeletonAnimation.loop = true;
             SkeletonAnimation.AnimationName = "action/move-forward";        

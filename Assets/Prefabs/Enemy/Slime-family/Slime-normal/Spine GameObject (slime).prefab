@@ -242,6 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gooExplode: {fileID: 1169938931898651624}
+  enemy_Stats: {fileID: 1339335767314010209}
 --- !u!61 &1087852497434483059
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -320,7 +321,7 @@ MonoBehaviour:
   health: 1000
   attack: 20
   speed: 4
-  attackRange: 2
+  attackRange: 5.5
   attackRate: 3.5
   expAmount: 10
   attackSpeed: 1
