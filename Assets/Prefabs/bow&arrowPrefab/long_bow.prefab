@@ -238,7 +238,7 @@ MonoBehaviour:
   - {fileID: 4044836158583774412, guid: 11aa4eebe20e4914e90f801ef042e237, type: 3}
   - {fileID: 4986756231319214030, guid: 9dd79861d25e49e4297592f67e76890a, type: 3}
   MaxBowCharge: 10
-  BowPower: 10
+  BowPower: 30
 --- !u!114 &1538474714944524733
 MonoBehaviour:
   m_ObjectHideFlags: 0

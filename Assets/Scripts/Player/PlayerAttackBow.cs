@@ -15,8 +15,7 @@ public class PlayerAttackBow : MonoBehaviour
 
     [Range(0, 10)]
     [SerializeField] float MaxBowCharge;
-    [Range(0, 10)]
-    [SerializeField] float BowPower;
+    [SerializeField] float BowPower = 10;
     float BowCharge;
     bool IsCharging = false;
     int chargeStage = 0;

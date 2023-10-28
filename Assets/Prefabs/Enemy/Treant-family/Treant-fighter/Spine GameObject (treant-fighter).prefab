@@ -323,13 +323,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyDeadPrefab: {fileID: 103296, guid: 64213efe87b202141b44b6a613b892e9, type: 3}
   currentHealth: 0
-  health: 5800
+  health: 4800
   attack: 80
   speed: 4
   attackRange: 5
   attackRate: 1
   expAmount: 20
-  attackSpeed: 1
 --- !u!114 &3746704471168743558
 MonoBehaviour:
   m_ObjectHideFlags: 0
