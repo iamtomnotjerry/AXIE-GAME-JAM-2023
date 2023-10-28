@@ -36,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.97, y: -2.01, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4542954687719468049}
@@ -932,6 +932,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbcce5d1d796a3d46986fd216b67751b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HandUnswitchable: 0
 --- !u!1 &4779680869101171863
 GameObject:
   m_ObjectHideFlags: 0

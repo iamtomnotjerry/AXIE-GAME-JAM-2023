@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: 721da5f3326cd4d23aab396c0a8b408b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -101,6 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SwordDamage: 20
   PlayerAttackDam: 0
+  swordCooldown: 1
   HitEffect: {fileID: 8889642213355158710, guid: d81153851675bf94e8b6a7f2b00d29e7, type: 3}
 --- !u!61 &4400587827328015319
 BoxCollider2D:
