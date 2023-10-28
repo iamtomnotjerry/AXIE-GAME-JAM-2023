@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4306188357770715958}
   - component: {fileID: 4400587827328015319}
   - component: {fileID: 7353264882757863018}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: bronze_sword
   m_TagString: itemSword
   m_Icon: {fileID: 0}

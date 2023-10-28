@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1438011838454667991}
   - component: {fileID: 1138492592909823471}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SkillHitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
