@@ -348,6 +348,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1438011838454667991}
     m_Modifications:
     - target: {fileID: -4669694302251872044, guid: 6b4ee2ef2fff1014ba246adda6ff9fc0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4669694302251872044, guid: 6b4ee2ef2fff1014ba246adda6ff9fc0, type: 3}
       propertyPath: MinDistance
       value: 6.1773314
       objectReference: {fileID: 0}
