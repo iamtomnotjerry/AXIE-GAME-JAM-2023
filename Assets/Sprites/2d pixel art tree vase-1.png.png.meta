@@ -140,7 +140,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      2d pixel art tree vase-1.png_0: 8617868347241066162
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

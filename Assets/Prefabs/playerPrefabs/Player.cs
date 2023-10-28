@@ -44,7 +44,7 @@ public class Player : MonoBehaviour
     {
         damage = damage*(1-(defence/100));
         currentHealth -= damage; // Apply damage to the player
-
+        Instantiate(takeDamageFx, transform);
         //Take damage effect
     }
     private bool isDead;
@@ -61,7 +61,6 @@ public class Player : MonoBehaviour
     public void ParticleDamage(float damage)
     {
         TakeDamage(damage);
-        Instantiate(takeDamageFx, transform);
     }
     [Header("Player Attack Damge")]
     [SerializeField] public float attack = 10f;        // Attack power
