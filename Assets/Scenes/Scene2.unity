@@ -72909,7 +72909,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63ca5df28bbeb3b438f8a46a0214ef4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shopCircle: {fileID: 0}
+  shopCircle: {fileID: 421828268}
 --- !u!114 &1540704834
 MonoBehaviour:
   m_ObjectHideFlags: 0
