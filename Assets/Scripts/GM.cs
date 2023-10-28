@@ -6,7 +6,7 @@ public class GM : MonoBehaviour
 {
     public GameObject bossPrefab; // The prefab of your boss character
     private GameObject nextLvlButton; // The next lvl button
-    private Player boss; // Confusing, but this holds the boss Stats
+    private Boss boss; // Confusing, but this holds the boss Stats
     [SerializeField] private EnemyGrade enemyGrade;
     private bool bossSpawned;
     public int enemyKilled = 0;
@@ -27,7 +27,7 @@ public class GM : MonoBehaviour
         if (bossSpawned)
         {
             //Get the boss HP component
-            boss = GameObject.FindWithTag("Boss").GetComponent<Player>();
+            boss = GameObject.FindWithTag("Boss").GetComponent<Boss>();
         }
         if (!bossSpawned) { return; } // Guard clause of whether the boss is spawned or not;
         //Event boss dies
