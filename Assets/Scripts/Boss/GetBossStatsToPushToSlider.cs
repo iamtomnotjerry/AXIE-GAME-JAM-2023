@@ -5,22 +5,21 @@ using UnityEngine.UI;
 
 public class GetBossStatsToPushToSlider : MonoBehaviour
 {
-
     [SerializeField] private GameObject healthSlider;
     [SerializeField] private Slider slider;
-    [SerializeField] private Player stats;
+    [SerializeField] private Boss stats;
     //private float maxHealth;
     // Start is called before the first frame update
 
     private void OnGUI()
     {
         float t = Time.deltaTime / 1f;
-        slider.value = Mathf.Lerp(slider.value, BossState.currentHealthBoss, t); // Smoothly update the health slider value
+        slider.value = Mathf.Lerp(slider.value, stats.currentHealth, t); // Smoothly update the health slider value
     }
 
     void Start()
     {
-        stats = GetComponent<Player>();
+        stats = GetComponent<Boss>();
         healthSlider = GameObject.FindGameObjectWithTag("BossHealthBar");
         if (healthSlider != null)
         {
@@ -28,7 +27,7 @@ public class GetBossStatsToPushToSlider : MonoBehaviour
 
             if (slider != null)
             {
-                slider.maxValue = BossState.maxHealthBoss; // Set the maximum value of the health slider
+                slider.maxValue = stats.maxHealth; // Set the maximum value of the health slider
             }
             else
             {
@@ -40,6 +39,4 @@ public class GetBossStatsToPushToSlider : MonoBehaviour
             Debug.LogError("HealthSlider object not found with the 'HealthBar' tag.");
         }
     }
-    
-    
 }

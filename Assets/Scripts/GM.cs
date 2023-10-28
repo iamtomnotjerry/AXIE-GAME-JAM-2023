@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class GM : MonoBehaviour
 {
-    public float speedBoss;
     public GameObject bossPrefab; // The prefab of your boss character
     private GameObject nextLvlButton; // The next lvl button
     private Player boss; // Confusing, but this holds the boss Stats
@@ -25,7 +24,7 @@ public class GM : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (enemyKilled >= 18 && !bossSpawned)
+        if (bossSpawned)
         {
             //Get the boss HP component
             boss = GameObject.FindWithTag("Boss").GetComponent<Player>();
@@ -62,7 +61,6 @@ public class GM : MonoBehaviour
 
         if (PlayerMovement != null)
         {
-            speedBoss = PlayerMovement.speed * 0.75f;
             Destroy(PlayerMovement);
         }
         if (canvas != null)
@@ -79,7 +77,6 @@ public class GM : MonoBehaviour
         Boss bossScript = newBoss.AddComponent<Boss>();
         // Attach BossState script to the new boss object
         BossState bossStateScript = newBoss.AddComponent<BossState>();
-
 
         BossHand bossHand = newBoss.AddComponent<BossHand>();
         GetBossStatsToPushToSlider bossStatsToPushToSlider = newBoss.AddComponent<GetBossStatsToPushToSlider>();

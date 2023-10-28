@@ -63,9 +63,9 @@ public class Boss : MonoBehaviour
         //Make enemy move toward player
         if (!playerApproached)
         {
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * BossState.speedBoss);
+            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * BossState.speed);
             SkeletonAnimation.loop = true;
-            SkeletonAnimation.AnimationName = "action/run";
+            SkeletonAnimation.AnimationName = "action/move-forward";
         }
         //Make enemy flip horizontally
         if (!isFlipped && transform.position.x < player.transform.position.x)
