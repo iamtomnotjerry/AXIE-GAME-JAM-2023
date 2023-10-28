@@ -48,6 +48,8 @@ public class Boss : MonoBehaviour
         maxHealth = player.GetComponent<Player>().maxHealth * 10;
         currentHealth = maxHealth;
         speed = player.GetComponent<PlayerMovement>().speed;
+        transform.GetChild(0).GetChild(0).gameObject.SetActive(true);
+        transform.GetChild(0).GetChild(1).gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -63,9 +65,9 @@ public class Boss : MonoBehaviour
         //Make enemy move toward player
         if (!playerApproached)
         {
-            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * BossState.speed);
+            transform.position = Vector2.MoveTowards(transform.position, player.transform.position, Time.deltaTime * speed * 0.8f);
             SkeletonAnimation.loop = true;
-            SkeletonAnimation.AnimationName = "action/move-forward";
+            SkeletonAnimation.AnimationName = "action/run";
         }
         //Make enemy flip horizontally
         if (!isFlipped && transform.position.x < player.transform.position.x)

@@ -165,7 +165,7 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("BossAttack"))
         {
             Debug.Log("taken dmg from boss");
-            float BossDmg = GameObject.FindGameObjectWithTag("Boss").GetComponent<Player>().attack;
+            float BossDmg = GameObject.FindGameObjectWithTag("Boss").GetComponent<Boss>().attack;
             float dmgTaken = other.gameObject.GetComponent<swordAttack>().SwordDamage + BossDmg;
             TakeDamage(dmgTaken);   
         }

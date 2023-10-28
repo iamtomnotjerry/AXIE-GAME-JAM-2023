@@ -20,6 +20,6 @@ public class BossHand : MonoBehaviour
     }
     private void RotateHand()
     {
-        hand.transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
+        hand.transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime * 2);
     }
 }
