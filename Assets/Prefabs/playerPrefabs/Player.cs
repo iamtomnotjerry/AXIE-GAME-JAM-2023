@@ -99,10 +99,13 @@ public class Player : MonoBehaviour
             levelText.text = "Level " + currentLevel.ToString();
         }
     }
+    private float addHealth;
     private void levelUp()
     {
-        maxHealth += 10;
-        currentHealth += 10;
+        
+        addHealth = maxHealth*0.1f;
+        maxHealth += addHealth;
+        currentHealth += addHealth;
         if (currentHealth > maxHealth)
         {
             currentHealth = maxHealth; // Ensure health doesn't exceed the maximum
