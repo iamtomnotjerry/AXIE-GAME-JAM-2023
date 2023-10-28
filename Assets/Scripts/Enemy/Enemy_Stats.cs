@@ -91,21 +91,21 @@ public class Enemy_Stats : MonoBehaviour
             ExperienceManager.Instance.AddExperience(expAmount);
         }
     }
-    private float canAttack;
-    [SerializeField] private float attackSpeed = 1f;
-    private void OnCollisionStay2D(Collision2D other)
-    {
-        if (other.gameObject.tag == "Player")
-        {
-            if (attackSpeed <= canAttack)
-            {
-                other.gameObject.GetComponent<Player>().TakeDamage(attack);
-                canAttack = 0f;
-            }
-            else
-            {
-                canAttack += Time.deltaTime;
-            }
-        }
-    }
+    // private float canAttack;
+    // [SerializeField] private float attackSpeed = 1f;
+    // private void OnCollisionStay2D(Collision2D other)
+    // {
+    //     if (other.gameObject.tag == "Player")
+    //     {
+    //         if (attackSpeed <= canAttack)
+    //         {
+    //             other.gameObject.GetComponent<Player>().TakeDamage(attack);
+    //             canAttack = 0f;
+    //         }
+    //         else
+    //         {
+    //             canAttack += Time.deltaTime;
+    //         }
+    //     }
+    // }
 }
