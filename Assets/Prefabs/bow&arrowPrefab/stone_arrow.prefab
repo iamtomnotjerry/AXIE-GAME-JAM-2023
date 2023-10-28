@@ -165,4 +165,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ArrowVelocity: 0
   rb: {fileID: 4216119456122175861}
+  HitEffect: {fileID: 6383830712991928702, guid: 44e8a55eb7ff10a4d887f1f6e3ccebc1, type: 3}
   ArrowDamage: 20

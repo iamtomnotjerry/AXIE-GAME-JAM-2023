@@ -63,27 +63,35 @@ public class PlayerHand : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D item)
     {
-        if (item.gameObject.CompareTag("itemBow") && CompareGrade(item.gameObject,1))
+        if (item.gameObject.CompareTag("itemBow"))
         {
-            Destroy(hand2.transform.GetChild(0).gameObject);
-            enableRotateHand = false; // Disable hand rotation temporarily
-            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
-            item.gameObject.transform.SetParent(hand2.transform); // Attach the collected item to the hand 2 that hold bow
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
-            enableRotateHand = true; // Re-enable hand rotation
-            item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
-            Debug.Log("Bow picked up");
+            if (CompareGrade(item.gameObject,1)){
+                Destroy(hand2.transform.GetChild(0).gameObject);
+                enableRotateHand = false; // Disable hand rotation temporarily
+                hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
+                item.gameObject.transform.SetParent(hand2.transform); // Attach the collected item to the hand 2 that hold bow
+                item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.01f, hand.transform.position.y - 0.02f); // Position the collected item
+                enableRotateHand = true; // Re-enable hand rotation
+                item.gameObject.GetComponent<PlayerAttackBow>().enabled = true;
+                Debug.Log("Bow picked up");
+            } else {
+                Destroy(item.gameObject);
+            }
         }
-        if (item.gameObject.CompareTag("itemSword") && CompareGrade(item.gameObject,0))
+        if (item.gameObject.CompareTag("itemSword"))
         {
-            Destroy(hand1.transform.GetChild(0).gameObject);
-            enableRotateHand = false; // Disable hand rotation temporarily
-            hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
-            item.gameObject.transform.SetParent(hand1.transform); // Attach the collected item to the hand 1 that hold sword
-            item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
-            enableRotateHand = true; // Re-enable hand rotation
-            item.gameObject.GetComponent<swordAttack>().PlayerAttackDam = PlayerAttack;
-            Debug.Log("Sword picked up");
+            if (CompareGrade(item.gameObject,0)){
+                Destroy(hand1.transform.GetChild(0).gameObject);
+                enableRotateHand = false; // Disable hand rotation temporarily
+                hand.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f)); // Reset hand rotation
+                item.gameObject.transform.SetParent(hand1.transform); // Attach the collected item to the hand 1 that hold sword
+                item.gameObject.transform.position = new Vector2(hand.transform.position.x - 1.5f, hand.transform.position.y - 0.02f); // Position the collected item
+                enableRotateHand = true; // Re-enable hand rotation
+                item.gameObject.GetComponent<swordAttack>().PlayerAttackDam = PlayerAttack;
+                Debug.Log("Sword picked up");
+            } else {
+                Destroy(item.gameObject);
+            }
         }
     }
 }
