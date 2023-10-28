@@ -32,9 +32,7 @@ public class shopOpenClose : MonoBehaviour
             } else {
                 shopUI.transform.GetChild(1).gameObject.SetActive(true);
             }
-            if (gm.GetComponent<EnemyGrade>().currentGradePhase > 4){
-                gm.GetComponent<EnemyGrade>().currentGradePhase = 4;
-            }
+            
         }
     }
 
@@ -42,15 +40,21 @@ public class shopOpenClose : MonoBehaviour
         if(other.CompareTag("Player")){
             //Closing the shop make enemmies appear
             if (shopOpening){
-                enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase].gameObject.GetComponent<spawnerEnemyScript>().SpawnEnemy();
-
-                try{
-                    enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase - 1].gameObject.GetComponent<spawnerEnemyScript>().SpawnEnemy();
-                } catch (Exception ex) {
-                    Debug.LogException(ex, this);
+                if (gm.GetComponent<EnemyGrade>().currentGradePhase < enemySpawners.Count){
+                    enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase].gameObject.GetComponent<spawnerEnemyScript>().Spawn();
+                    try{
+                        enemySpawners[gm.GetComponent<EnemyGrade>().currentGradePhase - 1].gameObject.GetComponent<spawnerEnemyScript>().Spawn();
+                    } catch (Exception ex) {
+                        Debug.LogException(ex, this);
+                    }
+                    gm.GetComponent<EnemyGrade>().currentGradePhase ++;
                 }
-                gm.GetComponent<EnemyGrade>().currentGradePhase ++;
+                else if (gm.GetComponent<EnemyGrade>().currentGradePhase >= enemySpawners.Count ){
+                gm.GetComponent<GM>().spawnBoss();
+                gm.GetComponent<EnemyGrade>().currentGradePhase = enemySpawners.Count - 2;
             }
+            }
+            
             ShopClose();
         }
     }
@@ -70,8 +74,9 @@ public class shopOpenClose : MonoBehaviour
     }
 
     private bool EnemyCleared(){
-        GameObject enemy = GameObject.FindGameObjectWithTag("Enemy");
-        if (enemy == null) return true;
+        GameObject bossFound = GameObject.FindGameObjectWithTag("Boss");
+        GameObject enemyFound = GameObject.FindGameObjectWithTag("Enemy");
+        if (enemyFound == null && bossFound == null) return true;
         return false;
     }
 }

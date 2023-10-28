@@ -7,6 +7,7 @@ public class GM : MonoBehaviour
     public GameObject bossPrefab; // The prefab of your boss character
     private GameObject nextLvlButton; // The next lvl button
     private Player boss; // Confusing, but this holds the boss Stats
+    [SerializeField] private EnemyGrade enemyGrade;
     private bool bossSpawned;
     public int enemyKilled = 0;
     private void Awake()
@@ -23,12 +24,10 @@ public class GM : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (enemyKilled >= 18 && !bossSpawned)
+        if (bossSpawned)
         {
-            spawnBoss();
             //Get the boss HP component
             boss = GameObject.FindWithTag("Boss").GetComponent<Player>();
-            bossSpawned = true; // Set
         }
         if (!bossSpawned) { return; } // Guard clause of whether the boss is spawned or not;
         //Event boss dies
@@ -39,7 +38,7 @@ public class GM : MonoBehaviour
             Time.timeScale = 0f;
         }
     }
-    GameObject spawnBoss()
+    public GameObject spawnBoss()
     {
         bossPrefab = GameObject.FindWithTag("Player");
         Vector3 bossSpawnPosition = transform.position; // Use the GM's position
@@ -80,6 +79,9 @@ public class GM : MonoBehaviour
         newBoss.gameObject.tag = "Boss";
         newBoss.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.tag = "BossAttack";
         newBoss.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+        //... push bossprefab to enemyspawners list
+        //... 
+        bossSpawned = true;
         return newBoss;
     }
     private void EnableBossHealthBar(){
@@ -88,6 +90,4 @@ public class GM : MonoBehaviour
         bossHealthBar.transform.GetChild(1).gameObject.SetActive(true);
         bossHealthBar.transform.GetChild(2).gameObject.SetActive(true);
     }
-
-
 }
