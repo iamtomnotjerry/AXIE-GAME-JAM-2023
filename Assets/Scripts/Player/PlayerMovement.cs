@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Player Movement")]
     [SerializeField] private Rigidbody2D rigidBody2D;   // Rigidbody component for physics
     [SerializeField] private SkeletonAnimation skeletonAnimation; // Spine animation component
-    [SerializeField] private float speed = 10f;         // Movement speed
+    [SerializeField] public float speed = 10f;         // Movement speed
     private float current = -1;  // Used to track the player's current movement direction
     private void Move() // Player movement
     {

@@ -51,7 +51,6 @@ public class Player : MonoBehaviour
     {
         if (currentHealth < 0 && !isDead)
         {
-            Debug.Log("A");
             gameOverUI.SetActive(true);
             isDead = true;
         }
