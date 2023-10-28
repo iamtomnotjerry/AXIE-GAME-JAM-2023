@@ -29,7 +29,7 @@ public class Player : MonoBehaviour
     [SerializeField] public float currentHealth = 0f;  // Current health of the player
     [SerializeField] public float maxHealth = 100f;    // Maximum health of the player
     public float attackRate = 2f;
-    public float cooldown = 0;  
+    public float cooldown = 0;
     private void OnGUI()
     {
         if (gameObject.tag != "Player") return;
@@ -42,7 +42,7 @@ public class Player : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
-        damage = damage*(1-(defence/100));
+        damage = damage * (1 - (defence / 100));
         currentHealth -= damage; // Apply damage to the player
         Instantiate(takeDamageFx, transform);
         //Take damage effect
@@ -106,9 +106,9 @@ public class Player : MonoBehaviour
     private float addHealth;
     private void levelUp()
     {
-        attack += attack*0.1f;
-        defence += defence*0.1f;
-        addHealth = maxHealth*0.1f;
+        attack += attack * 0.1f;
+        defence += defence * 0.1f;
+        addHealth = maxHealth * 0.1f;
         maxHealth += addHealth;
         currentHealth += addHealth;
         if (currentHealth > maxHealth)
@@ -134,7 +134,7 @@ public class Player : MonoBehaviour
         return baseExperience + (level - 1) * experiencePerLevel;
     }
 
-    
+
     private void Start()
     {
         gameOverUI = GameObject.FindGameObjectWithTag("GameOverScreen").transform.GetChild(0).gameObject;
@@ -176,7 +176,15 @@ public class Player : MonoBehaviour
             Debug.Log("taken dmg from boss");
             float BossDmg = GameObject.FindGameObjectWithTag("Boss").GetComponent<Boss>().attack;
             float dmgTaken = other.gameObject.GetComponent<swordAttack>().SwordDamage + BossDmg;
-            TakeDamage(dmgTaken);   
+            TakeDamage(dmgTaken);
+        }
+    }
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            float BossDmgCollision = other.gameObject.GetComponent<Enemy_Stats>().attack;
+            TakeDamage(BossDmgCollision);
         }
     }
 }

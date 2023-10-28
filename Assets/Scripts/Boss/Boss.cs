@@ -9,7 +9,7 @@ using UnityEditor;
 
 public class Boss : MonoBehaviour
 {
-    
+
     private BossState BossState;
     [SerializeField] private SkeletonAnimation SkeletonAnimation;
     [SerializeField] private SlimeAttackAttack enemyAttack;
@@ -43,11 +43,11 @@ public class Boss : MonoBehaviour
         //set variables
         cooldown = BossState.attackRate;
         SkeletonAnimation = gameObject.GetComponent<SkeletonAnimation>();
-        attack = player.GetComponent<Player>().attack;
-        defence = player.GetComponent<Player>().defence;
+        attack = player.GetComponent<Player>().attack * 1.2f;
+        defence = player.GetComponent<Player>().defence * 1.2f;
         maxHealth = player.GetComponent<Player>().maxHealth * 10;
         currentHealth = maxHealth;
-        speed = player.GetComponent<PlayerMovement>().speed;
+        speed = player.GetComponent<PlayerMovement>().speed * 0.8f;
         transform.GetChild(0).GetChild(0).gameObject.SetActive(true);
         transform.GetChild(0).GetChild(1).gameObject.SetActive(false);
     }
@@ -82,15 +82,18 @@ public class Boss : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other){
-        if (other.CompareTag("itemSword")){
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("itemSword"))
+        {
             float playerDamage = player.GetComponent<Player>().attack;
             float SwordDamage = player.transform.GetChild(0).GetChild(0).GetChild(0).gameObject.GetComponent<swordAttack>().SwordDamage;
             BossTakeDamage(playerDamage + SwordDamage);
         }
     }
 
-    private void BossTakeDamage(float damage){
+    private void BossTakeDamage(float damage)
+    {
         damage -= defence;
         currentHealth -= (damage >= 0f) ? damage : 0f;
     }
