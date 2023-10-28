@@ -15,7 +15,8 @@ public class DeleteShop : MonoBehaviour
     {
         if (shopDrop.canBuy())
         {
-            DestroyImmediate(parent.gameObject);
+            parent.transform.GetChild(1).gameObject.SetActive(true);
+            DestroyImmediate(gameObject);   
         }
     }
 }
