@@ -312,6 +312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1055021246531471897}
+  - component: {fileID: 3423615115982854988}
   m_Layer: 6
   m_Name: Hand0 sword
   m_TagString: Untagged
@@ -335,6 +336,18 @@ Transform:
   - {fileID: 9084838331877109866}
   m_Father: {fileID: 603191987323423036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3423615115982854988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3820510479470878515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbcce5d1d796a3d46986fd216b67751b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4349884746787466921
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,6 +988,7 @@ MonoBehaviour:
   maxHealth: 200
   attackRate: 2
   cooldown: 0
+  gameOverUI: {fileID: 0}
   attack: 5
   defence: 10
   level: {fileID: 0}

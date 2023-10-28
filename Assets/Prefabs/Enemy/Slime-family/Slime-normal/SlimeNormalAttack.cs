@@ -7,6 +7,7 @@ public class SlimeNormalAttack : MonoBehaviour
 {
     private SkeletonAnimation skeletonAnimation;
     private Animator animator;
+    [SerializeField] private ParticleSystem gooExplode;
 
     // Start is called before the first frame update
     private void Start()
@@ -25,5 +26,8 @@ public class SlimeNormalAttack : MonoBehaviour
     private void Idle(){
         skeletonAnimation.loop = true;
         skeletonAnimation.AnimationName = "action/idle";
+    }
+    private void GooExplode(){
+        gooExplode.Play();
     }
 }
