@@ -22,6 +22,9 @@ TagManager:
   - BossAttack
   - ShopArea
   - GameOverScreen
+  - FullVolume
+  - HalfVolume
+  - OffVolume
   layers:
   - Default
   - TransparentFX
