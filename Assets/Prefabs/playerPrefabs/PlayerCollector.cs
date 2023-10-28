@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class PlayerCollector : MonoBehaviour
 {
     [SerializeField] private InventoryScript inventoryScript;
     [SerializeField] private BagScript bagScript;
+
+    private TextMeshProUGUI gemsText;
 
     public int appleCount = 0;
     public int gemCount = 0;
@@ -14,6 +17,7 @@ public class PlayerCollector : MonoBehaviour
     {
         inventoryScript = FindFirstObjectByType<InventoryScript>();
         bagScript = FindFirstObjectByType<BagScript>();
+        gemsText = GameObject.Find("Gems Text").GetComponent<TextMeshProUGUI>();
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -32,7 +36,7 @@ public class PlayerCollector : MonoBehaviour
         {
             Destroy(other.gameObject);
             gemCount++;
-            Debug.Log("Gem count is " + gemCount);
+            gemsText.text = ": " + gemCount.ToString();
 
             //Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
             //bag.Initialize(30);
