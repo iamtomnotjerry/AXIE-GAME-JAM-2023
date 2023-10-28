@@ -28,6 +28,9 @@ public class ShopDrop : MonoBehaviour
         int gem = FindFirstObjectByType<PlayerCollector>().gemCount;
         if (gem >= price)
         {
+            PlayerCollector playerCol = FindFirstObjectByType<PlayerCollector>();
+            playerCol.gemCount -= price;
+            playerCol.UpdateGem();
             return true;
         }
         return false;

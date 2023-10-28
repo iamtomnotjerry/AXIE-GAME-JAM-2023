@@ -36,13 +36,17 @@ public class PlayerCollector : MonoBehaviour
         {
             Destroy(other.gameObject);
             gemCount++;
-            gemsText.text = ": " + gemCount.ToString();
-
+            UpdateGem();
             //Bag bag = (Bag)Instantiate(inventoryScript.items[0]);
             //bag.Initialize(30);
             //bagScript.AddItem(bag);
             //Debug.Log("Added Apple");
         }
+    }
+
+    public void UpdateGem()
+    {
+        gemsText.text = ": " + gemCount.ToString();
     }
     
 }
